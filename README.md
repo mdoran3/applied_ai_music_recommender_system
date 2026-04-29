@@ -2,6 +2,8 @@
 
 A natural language music recommender built with semantic search and a Streamlit UI.
 
+[Video Walkthrough](https://www.loom.com/share/ffa56616323645748ae976352914186d)
+
 ---
 
 ## Original Project
@@ -158,6 +160,24 @@ Streamlit lets you build an interactive UI in pure Python with no frontend code.
 - The quality of the knowledge base (song descriptions) is the single biggest lever on retrieval quality — more than model choice or similarity metric.
 - Human evaluation ("does this feel right?") is irreplaceable. A 90% cosine similarity score means nothing if the song doesn't match the user's intent.
 - Rate limits and quota exhaustion are a real constraint when building on free-tier LLM APIs and need to be planned for, not handled reactively.
+
+---
+
+## Responsible AI
+
+**What are the limitations or biases in your system?**
+The catalog of 820 songs, while broad, reflects a particular cultural perspective — it skews toward Western popular music, English-language artists, and contemporary genres. A user looking for regional folk traditions, non-English language music, or niche subgenres will find the results thin or absent. The song descriptions were also written by a single author, which means the language and associations used to describe "romantic" or "intense" carry one person's frame of reference. The embedding model itself was trained on general English text, so it may encode cultural assumptions about what words like "chill" or "aggressive" mean in a musical context. Finally, the system has no memory — it treats every query as coming from a generic user, with no ability to learn from feedback or personalize over time.
+
+**Could your AI be misused, and how would you prevent that?**
+The most realistic misuse is surface-level: someone could use the query input to probe for offensive or harmful content by crafting descriptions that map onto problematic themes. Because the system only does semantic similarity against song descriptions — it doesn't generate text or take external actions — the blast radius is limited to returning songs that happen to match a bad-faith query. The stronger concern is catalog bias being mistaken for objectivity: if the system consistently surfaces mainstream Western artists for any given mood, a user might take that as a neutral recommendation rather than a reflection of what was put in. Prevention starts with transparency — being clear about what the catalog contains and what the similarity score actually measures.
+
+**What surprised you while testing your AI's reliability?**
+The biggest surprise was how well the system handled paraphrasing — queries that shared no words with any song description still returned relevant results. "Music to cry to alone at 2am" retrieved melancholic, low-energy tracks without any song description ever using those exact words. What was less reliable was genre specificity: even with the genre filter applied, the embedding similarity sometimes pulled results that technically matched the genre label but felt tonally wrong for the query — a high-energy metal track returned for "intense focus music" even though the user likely wanted something without harsh vocals. The match percentage was also occasionally misleading; a 91% match looked authoritative but just meant the description vectors were close, not that the song would actually suit the listener.
+
+**Collaboration with AI during this project**
+AI was used heavily throughout this project — for generating song descriptions, writing code, debugging errors, and drafting documentation. One genuinely helpful suggestion was the recommendation to use `all-MiniLM-L6-v2` as the local embedding model. It correctly identified that for a small catalog where latency and cost matter more than marginal accuracy gains, a lightweight local model outperforms a cloud API — and it turned out to be right; the retrieval quality was strong without needing any external calls.
+
+One instance where the AI's suggestion was flawed: when generating the 780 new song descriptions for the expanded catalog, the AI used the word `varied` as a value in the `tempo_bpm` column for experimental and avant-garde tracks (e.g. "Trout Mask Replica", "In C", "Metal Machine Music"). This caused the app to crash at startup because `float("varied")` throws a `ValueError`. The AI had made a reasonable editorial judgment — those pieces genuinely don't have a fixed tempo — but it ignored the technical constraint that the field must be a parseable float. Every affected row had to be manually corrected with an approximate representative BPM.
 
 ---
 
