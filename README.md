@@ -4,13 +4,13 @@ A natural language music recommender built with semantic search and a Streamlit 
 
 ---
 
-## Original Project (Modules 1–3)
+## Original Project
 
 The original project was a **rule-based music recommender** called *Music Recommender Simulation*. It represented songs and users as structured data — each song had a genre, mood, energy, and valence, and each user had a `UserProfile` storing their preferred values for those same fields. A hand-crafted scoring formula ranked songs by computing a weighted sum of categorical matches (genre, mood) and numeric proximity scores (energy, valence), with genre weighted heaviest at 4× and valence lightest at 1×. The system could explain *why* each song was recommended, but it could only match on exact keywords — it had no understanding of natural language and required the user to know the exact genre and mood labels in the dataset.
 
 ---
 
-## Title and Summary
+## Summary
 
 **Recommend That** lets you describe what you want to hear in plain English — *"something melancholic for a rainy Sunday"* or *"high-energy workout music"* — and returns the five best-matching songs from an 820-song catalog. Instead of requiring the user to pick from dropdown menus or match keyword labels, the system understands the *meaning* of your request and finds songs whose natural language descriptions are semantically closest to it. An optional genre filter lets you narrow the search pool before retrieval runs.
 
@@ -47,7 +47,7 @@ The five results appear as ranked cards in the Streamlit UI showing title, artis
 1. **Clone the repo and enter the project directory:**
 
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/mdoran3/applied_ai_music_recommender_system.git
    cd applied_ai_music_recommender
    ```
 
