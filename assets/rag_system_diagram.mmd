@@ -1,0 +1,45 @@
+flowchart TD
+    subgraph KB["📚 Knowledge Base Construction (one-time setup)"]
+        CSV["songs.csv\n(structured data)"]
+        DESC["Song Descriptions\n(text written per song)"]
+        EMB1["Embedding Model\ne.g. text-embedding-3-small"]
+        VS[("Vector Store\nFAISS / Chroma")]
+
+        CSV --> DESC
+        DESC --> EMB1
+        EMB1 --> VS
+        H1["👤 Human: Write & review\nsong descriptions"]
+        H1 -. "quality check" .-> DESC
+    end
+
+    subgraph QUERY["🔍 Query & Retrieval (runtime)"]
+        UI["User Natural Language Query\ne.g. 'focus music for late-night coding'"]
+        EMB2["Embed Query"]
+        RET["Cosine Similarity Search"]
+        CANDS["Top-K Candidate Songs"]
+
+        UI --> EMB2
+        EMB2 --> RET
+        VS --> RET
+        RET --> CANDS
+    end
+
+    subgraph GEN["🤖 Generation (runtime)"]
+        CTX["Context Assembly\n(query + candidates + song metadata)"]
+        LLM["LLM — Claude\nRank & Explain"]
+        OUT["Ranked Recommendations\nwith Natural Language Explanations"]
+
+        CANDS --> CTX
+        CTX --> LLM
+        LLM --> OUT
+    end
+
+    subgraph EVAL["🧪 Human Testing & Evaluation"]
+        H2["👤 Tester\nTry varied & edge-case queries"]
+        H3["👤 Evaluator\nDo results feel right? Any bias?"]
+        H4["👤 Developer\nTune prompt, weights, or descriptions"]
+
+        H2 -. "test inputs" .-> UI
+        H3 -. "evaluate output" .-> OUT
+        H4 -. "iterate & improve" .-> KB
+    end

@@ -1,3 +1,7 @@
 pandas
 pytest
 streamlit
+google-generativeai
+sentence-transformers
+numpy
+python-dotenv

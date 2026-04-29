@@ -1,41 +1,821 @@
-id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
-1,Sunrise City,Neon Echo,pop,happy,0.82,118,0.84,0.79,0.18
-2,Midnight Coding,LoRoom,lofi,chill,0.42,78,0.56,0.62,0.71
-3,Storm Runner,Voltline,rock,intense,0.91,152,0.48,0.66,0.10
-4,Library Rain,Paper Lanterns,lofi,chill,0.35,72,0.60,0.58,0.86
-5,Gym Hero,Max Pulse,pop,intense,0.93,132,0.77,0.88,0.05
-6,Spacewalk Thoughts,Orbit Bloom,ambient,chill,0.28,60,0.65,0.41,0.92
-7,Coffee Shop Stories,Slow Stereo,jazz,relaxed,0.37,90,0.71,0.54,0.89
-8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22
-9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78
-10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35
-11,Blinding Lights,The Weeknd,synthwave,energetic,0.88,171,0.73,0.90,0.06
-12,Golden Hour,JVKE,pop,romantic,0.61,97,0.92,0.74,0.44
-13,Redbone,Childish Gambino,r&b,moody,0.55,96,0.62,0.78,0.21
-14,Bohemian Rhapsody,Queen,rock,intense,0.84,144,0.45,0.40,0.15
-15,Clair de Lune,Claude Debussy,classical,peaceful,0.18,60,0.70,0.22,0.98
-16,Lose Yourself,Eminem,hip-hop,intense,0.95,171,0.38,0.71,0.02
-17,Summertime Sadness,Lana Del Rey,indie pop,melancholic,0.47,126,0.30,0.55,0.42
-18,Take Five,Dave Brubeck Quartet,jazz,relaxed,0.34,170,0.67,0.48,0.85
-19,Waist Deep,Burna Boy,afrobeats,happy,0.80,102,0.88,0.92,0.23
-20,Skinny Love,Bon Iver,folk,sad,0.28,87,0.22,0.38,0.94
-21,Strobe,deadmau5,electronic,intense,0.78,128,0.55,0.72,0.04
-22,Sandstorm,Darude,electronic,intense,0.94,136,0.62,0.88,0.02
-23,Midnight City,M83,electronic,moody,0.81,107,0.58,0.76,0.08
-24,Breathe,Télépopmusik,electronic,chill,0.44,100,0.66,0.60,0.30
-25,Levels,Avicii,electronic,happy,0.90,126,0.82,0.85,0.05
-26,Teardrop,Massive Attack,electronic,melancholic,0.38,96,0.34,0.52,0.27
-27,One More Time,Daft Punk,electronic,happy,0.88,123,0.87,0.91,0.03
-28,Ghosts 'n' Stuff,deadmau5,electronic,intense,0.85,128,0.50,0.80,0.06
-29,Comptine d'un autre été,Yann Tiersen,classical,peaceful,0.22,76,0.64,0.30,0.97
-30,God's Plan,Drake,hip-hop,moody,0.62,77,0.43,0.78,0.12
-31,Lovely Day,Bill Withers,soul,happy,0.65,95,0.90,0.72,0.54
-32,Electric Feel,MGMT,indie pop,energetic,0.79,119,0.76,0.83,0.14
-33,Runaway,Kanye West,hip-hop,melancholic,0.50,88,0.28,0.45,0.11
-34,The Less I Know The Better,Tame Impala,indie pop,moody,0.72,116,0.60,0.80,0.20
-35,Flamenco Sketches,Miles Davis,jazz,peaceful,0.25,68,0.58,0.36,0.91
-36,Ain't No Sunshine,Bill Withers,soul,sad,0.40,82,0.24,0.50,0.68
-37,Pyramids,Frank Ocean,r&b,moody,0.58,90,0.38,0.62,0.30
-38,Numb,Linkin Park,rock,intense,0.87,114,0.33,0.68,0.07
-39,Autumn Leaves,Chet Baker,jazz,melancholic,0.30,110,0.42,0.44,0.88
-40,Cruel Summer,Kygo,electronic,happy,0.83,128,0.79,0.84,0.10
+id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness,description
+1,Sunrise City,Neon Echo,pop,happy,0.82,118,0.84,0.79,0.18,Bright upbeat pop with catchy synth hooks and infectious positivity — perfect for starting the morning or lifting your mood.
+2,Midnight Coding,LoRoom,lofi,chill,0.42,78,0.56,0.62,0.71,Hazy lofi beats with soft piano and vinyl crackle built for late-night focus sessions and quiet concentration.
+3,Storm Runner,Voltline,rock,intense,0.91,152,0.48,0.66,0.10,Thundering guitar riffs and driving drums that fuel sprints competition and peak physical exertion.
+4,Library Rain,Paper Lanterns,lofi,chill,0.35,72,0.60,0.58,0.86,Gentle lofi with rain textures and muted melodic loops — a soft sonic backdrop for studying or reading on a rainy day.
+5,Gym Hero,Max Pulse,pop,intense,0.93,132,0.77,0.88,0.05,High-intensity pop anthem with punching bass and a soaring chorus designed to push through the hardest workout set.
+6,Spacewalk Thoughts,Orbit Bloom,ambient,chill,0.28,60,0.65,0.41,0.92,Slow-drifting ambient pads evoking weightlessness and open space — ideal for deep relaxation or guided meditation.
+7,Coffee Shop Stories,Slow Stereo,jazz,relaxed,0.37,90,0.71,0.54,0.89,Warm brushed-drum jazz with conversational piano and bass — like settling into a quiet corner table at a Sunday morning café.
+8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22,Neon-lit synthwave with a driving bassline and retro-futuristic atmosphere perfect for late-night city driving.
+9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78,Steady lofi groove with calm repetitive melodic loops tuned for deep work and sustained concentration without distraction.
+10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35,Jangly indie pop with sparkling guitar and an uplifting city-at-night feel — great for social evenings or a walk under the stars.
+11,Blinding Lights,The Weeknd,synthwave,energetic,0.88,171,0.73,0.90,0.06,Pulsing 80s-inspired synthwave banger with a massive chorus delivering relentless nightlife energy and nostalgic drive.
+12,Golden Hour,JVKE,pop,romantic,0.61,97,0.92,0.74,0.44,Warm honeyed pop with gentle piano keys evoking golden-afternoon nostalgia and soft romantic feeling.
+13,Redbone,Childish Gambino,r&b,moody,0.55,96,0.62,0.78,0.21,Slow-burning psychedelic R&B with a hypnotic groove — perfect for a late night in a reflective and atmospheric mood.
+14,Bohemian Rhapsody,Queen,rock,intense,0.84,144,0.45,0.40,0.15,Epic rock opus spanning operatic balladry hard rock fury and theatrical drama — unlike anything else ever recorded.
+15,Clair de Lune,Claude Debussy,classical,peaceful,0.18,60,0.70,0.22,0.98,Delicate Impressionist piano piece flowing and meditative like moonlight on water — for quiet evenings or unwinding before sleep.
+16,Lose Yourself,Eminem,hip-hop,intense,0.95,171,0.38,0.71,0.02,Razor-sharp battle rap over an urgent guitar loop — the ultimate anthem for seizing a one-time opportunity with maximum focus and fire.
+17,Summertime Sadness,Lana Del Rey,indie pop,melancholic,0.47,126,0.30,0.55,0.42,Dreamy indie pop with haunting vocals and bittersweet longing — ideal for introspective nostalgic moods and rainy afternoons.
+18,Take Five,Dave Brubeck Quartet,jazz,relaxed,0.34,170,0.67,0.48,0.85,Iconic cool jazz in 5/4 time with a breezy unhurried swing perfect for unwinding at the end of a long day.
+19,Waist Deep,Burna Boy,afrobeats,happy,0.80,102,0.88,0.92,0.23,Danceable Afrobeats with sunshine percussion joyful energy and an irresistible groove made for dancing and celebration.
+20,Skinny Love,Bon Iver,folk,sad,0.28,87,0.22,0.38,0.94,Stripped acoustic folk with raw aching vocals about quiet heartbreak and vulnerability — for moments of deep sadness and reflection.
+21,Strobe,deadmau5,electronic,intense,0.78,128,0.55,0.72,0.04,Cinematic progressive house that builds slowly into a floor-shaking emotional peak — epic euphoric and emotionally powerful.
+22,Sandstorm,Darude,electronic,intense,0.94,136,0.62,0.88,0.02,Legendary trance anthem with relentless thundering energy and an iconic synth melody built for pure adrenaline and hype.
+23,Midnight City,M83,electronic,moody,0.81,107,0.58,0.76,0.08,Brooding synth-pop with dreamy saxophone and driving arpeggios evoking neon-lit urban nights and nostalgic longing.
+24,Breathe,Télépopmusik,electronic,chill,0.44,100,0.66,0.60,0.30,Downtempo trip-hop with airy vocals and a calm floating atmosphere — perfect for winding down or quiet daydreaming.
+25,Levels,Avicii,electronic,happy,0.90,126,0.82,0.85,0.05,Euphoric progressive house with a soaring piano sample and festival energy — pure celebration uplift and carefree joy.
+26,Teardrop,Massive Attack,electronic,melancholic,0.38,96,0.34,0.52,0.27,Haunting trip-hop with ethereal vocals and a slow introspective pulse — for melancholic reflection and quiet introspection.
+27,One More Time,Daft Punk,electronic,happy,0.88,123,0.87,0.91,0.03,Daft Punk's irresistibly funky and celebratory house classic — pure infectious joy and feel-good energy for dancing.
+28,Ghosts 'n' Stuff,deadmau5,electronic,intense,0.85,128,0.50,0.80,0.06,Hard-hitting electro house with punishing bass and relentless mechanical drive — maximum floor energy and aggression.
+29,Comptine d'un autre été,Yann Tiersen,classical,peaceful,0.22,76,0.64,0.30,0.97,Minimalist piano waltz with a bittersweet fairy-tale delicacy — evoking quiet nostalgia and gentle contemplation.
+30,God's Plan,Drake,hip-hop,moody,0.62,77,0.43,0.78,0.12,Slow atmospheric hip-hop with brooding bass and introspective lyrics about fate ambition and staying loyal to your roots.
+31,Lovely Day,Bill Withers,soul,happy,0.65,95,0.90,0.72,0.54,Warm soul anthem anchored by Bill Withers' legendary sustained high note radiating pure joy warmth and gratitude.
+32,Electric Feel,MGMT,indie pop,energetic,0.79,119,0.76,0.83,0.14,Funky indie-pop groove with psychedelic shimmer and irresistible forward momentum — for energetic good-vibe moments.
+33,Runaway,Kanye West,hip-hop,melancholic,0.50,88,0.28,0.45,0.11,Sprawling introspective hip-hop built on a stark piano loop and raw honest confession of personal flaws — deeply emotional.
+34,The Less I Know The Better,Tame Impala,indie pop,moody,0.72,116,0.60,0.80,0.20,Disco-tinged indie rock with a bittersweet groove and catchy jealousy narrative — moodily danceable and emotionally complex.
+35,Flamenco Sketches,Miles Davis,jazz,peaceful,0.25,68,0.58,0.36,0.91,Miles Davis' slow meditative modal jazz — spacious emotionally open and full of breathing room for quiet thinking.
+36,Ain't No Sunshine,Bill Withers,soul,sad,0.40,82,0.24,0.50,0.68,Classic soul lament with sparse arrangement and heavy aching sense of absence longing and loss after someone leaves.
+37,Pyramids,Frank Ocean,r&b,moody,0.58,90,0.38,0.62,0.30,Epic Frank Ocean suite moving from ancient mythology to modern heartbreak — cinematic deeply felt and emotionally complex.
+38,Numb,Linkin Park,rock,intense,0.87,114,0.33,0.68,0.07,Heavy nu-metal with crushing guitars and a massive cathartic chorus built from frustration emotional disconnection and exhaustion.
+39,Autumn Leaves,Chet Baker,jazz,melancholic,0.30,110,0.42,0.44,0.88,Chet Baker's tender trumpet rendering of the jazz standard — wistful intimate and quietly sad for quiet autumn evenings.
+40,Cruel Summer,Kygo,electronic,happy,0.83,128,0.79,0.84,0.10,Sun-drenched tropical electronic pop with carefree energy and warm vibes — built for summer days outdoor gatherings and good times.
+41,Freed from Desire,Gala,dance,energetic,0.88,128.0,0.85,0.92,0.04,Euphoric 90s dance anthem with a soaring vocal hook and relentless four-on-the-floor drive — built for peak dance floor moments.
+42,Blue (Da Ba Dee),Eiffel 65,dance,happy,0.87,132.0,0.78,0.89,0.03,Iconic late-90s Eurodance banger with an earworm synth riff and infectious playful energy perfect for nostalgia-fueled dancing.
+43,Rhythm Is a Dancer,Snap!,dance,energetic,0.90,131.0,0.80,0.91,0.03,Hard-hitting Eurodance with a commanding vocal and powerful synth bassline — relentless floor-filling energy from start to finish.
+44,What Is Love,Haddaway,dance,energetic,0.89,128.0,0.72,0.90,0.04,Anthemic 90s dance classic with a pounding beat and emotionally charged hook — impossible not to move to on any dance floor.
+45,Calabria,Enur ft. Natasja,dance,happy,0.86,130.0,0.82,0.93,0.03,Infectious Caribbean-tinged dance track with a hypnotic vocal loop and driving rhythm that fills any dance floor with joy.
+46,Pump Up the Jam,Technotronic,dance,energetic,0.91,126.0,0.77,0.92,0.02,Vintage hip-house with thunderous kicks and a bold vocal command — pure kinetic dance floor energy from the golden era.
+47,La Bamba,Ritchie Valens,dance,happy,0.83,148.0,0.88,0.88,0.35,Exuberant rock-and-roll reworking of a Mexican folk dance — fast joyful and impossible to resist getting up and moving.
+48,Jump Around,House of Pain,dance,energetic,0.92,165.0,0.71,0.86,0.03,Explosive hip-hop dance track with a brass-spiked hook and a crowd command that turns any room into a jumping frenzy.
+49,Boom Boom Boom,Vengaboys,dance,happy,0.88,139.0,0.84,0.93,0.02,Bubbly Eurodance with cartoonish fun and relentless tempo — guaranteed to get even reluctant dancers out of their seats.
+50,Gimme! Gimme! Gimme!,ABBA,dance,energetic,0.85,120.0,0.70,0.87,0.12,ABBA's pulsing disco-pop with an urgent midnight energy and powerful vocal delivery — timeless floor-filling classic.
+51,Finally,CeCe Peniston,dance,happy,0.87,128.0,0.86,0.91,0.04,Euphoric house-infused dance anthem celebrating love with gospel-tinged vocals and an unstoppable forward groove.
+52,Show Me Love,Robin S,dance,energetic,0.90,133.0,0.79,0.92,0.03,Deep house-influenced 90s anthem with a powerful soul vocal and driving beat — one of the most beloved dance floor classics.
+53,Gonna Make You Sweat,C+C Music Factory,dance,energetic,0.92,130.0,0.76,0.91,0.04,High-energy dance track combining hip-hop vocals and pounding house production — built for maximum physical exertion on the floor.
+54,Believe,Cher,dance,happy,0.89,132.0,0.80,0.92,0.05,Cher's groundbreaking dance pop anthem introduced Auto-Tune to mainstream audiences — still euphoric and triumphant decades on.
+55,Everybody (Backstreet's Back),Backstreet Boys,dance,energetic,0.88,132.0,0.75,0.89,0.08,High-energy pop dance crossover with theatrical horror vibes and an undeniable group vocal energy — a late-90s party staple.
+56,Macarena,Los Del Rio,dance,happy,0.85,103.0,0.83,0.91,0.15,The inescapable Latin-pop crossover hit with a simple dance move that conquered the entire world in the mid-90s.
+57,Barbie Girl,Aqua,dance,happy,0.88,136.0,0.84,0.91,0.03,Cheeky Eurodance novelty with bright synths and playful gender-role roleplay vocals — a guilty-pleasure floor filler.
+58,I Will Survive,Gloria Gaynor,dance,energetic,0.82,116.0,0.74,0.87,0.14,Disco-era empowerment classic with driving strings and a triumphant vocal declaration — timeless cathartic dance floor anthem.
+59,Turn the Beat Around,Vicki Sue Robinson,dance,happy,0.84,120.0,0.82,0.88,0.10,Classic disco dancer celebrating the power of music itself — percussive joyous and endlessly alive on any dance floor.
+60,Don't Stop 'Til You Get Enough,Michael Jackson,dance,happy,0.87,112.0,0.88,0.92,0.08,Michael Jackson's disco-funk explosion with irresistible rhythm guitar and falsetto — a joyous masterpiece of danceable pop.
+61,Inner City Life,Goldie,drum & bass,moody,0.82,170.0,0.38,0.72,0.04,Landmark jungle/DnB track with haunting vocals and deeply layered breakbeats — dark atmospheric and emotionally immersive.
+62,Breathe,Peshay,drum & bass,focused,0.84,174.0,0.45,0.75,0.03,Liquid DnB with rolling sub-bass and tight choppy breaks delivering focused hypnotic energy for late-night sessions.
+63,Brown Paper Bag,Roni Size/Reprazent,drum & bass,energetic,0.88,170.0,0.55,0.78,0.05,Jazz-infused drum and bass with a live band feel — kinetic raw and full of organic swing and creative energy.
+64,Dirtee Disco,Dizzee Rascal,drum & bass,energetic,0.86,172.0,0.68,0.80,0.03,Punchy DnB-flavored grime crossover with disco licks and cheeky swagger — relentlessly fun and high energy.
+65,Skyline,Netsky,drum & bass,happy,0.85,174.0,0.72,0.79,0.04,Uplifting liquid drum and bass with melodic synths and rolling breakbeats — bright joyful and perfectly engineered for dance floors.
+66,Concrete Jungle,London Elektricity,drum & bass,intense,0.90,176.0,0.44,0.77,0.02,Heavyweight DnB with dark urban textures and crushing bass — relentless intense and built for peak-hour impact.
+67,Movement,Logistics,drum & bass,chill,0.72,170.0,0.60,0.74,0.06,Smooth liquid DnB with soulful vocals and warm bass — a softer side of the genre that rewards attentive listening.
+68,Phantom Force,Pendulum,drum & bass,intense,0.93,175.0,0.42,0.79,0.03,Hard-hitting Pendulum drum and bass with rock guitar elements and crushing mechanical energy — unrelenting and powerful.
+69,Circles,Adam F,drum & bass,moody,0.83,172.0,0.40,0.74,0.04,Brooding jazz-tinged DnB with choppy piano stabs and deep rolling bass — dark and atmospheric with real emotional weight.
+70,Shake Your Body,High Contrast,drum & bass,energetic,0.89,174.0,0.65,0.80,0.03,Funk-infused liquid DnB with punchy brass and rolling drums — upbeat and danceable while maintaining DnB's kinetic drive.
+71,Bulletproof,Noisia,drum & bass,intense,0.94,175.0,0.35,0.76,0.02,Neurofunk DnB with machine-like precision and ferocious bass design — maximum intensity for the most uncompromising listeners.
+72,Ready Steady Go,Paul Oakenfold,drum & bass,energetic,0.87,172.0,0.58,0.79,0.04,Driving DnB-influenced electronic track with powerful build-ups and an irresistible release of momentum and energy.
+73,Out of Space,The Prodigy,drum & bass,energetic,0.91,165.0,0.60,0.83,0.04,Rave-era classic blending jungle breaks with reggae samples and Prodigy's signature anarchic energy — wild and timeless.
+74,Nightlife,Calibre,drum & bass,moody,0.76,170.0,0.42,0.71,0.05,Deep liquid DnB with a melancholic melodic core and immersive bass — introspective and hypnotic for late-night listening.
+75,Warning,Friction,drum & bass,intense,0.92,174.0,0.38,0.77,0.02,Dark and relentless DnB with razor-sharp production and menacing bass weight — uncompromising floor-destroying energy.
+76,Runaway,Flux Pavilion,drum & bass,energetic,0.90,174.0,0.55,0.80,0.04,High-octane DnB fused with Flux Pavilion's bass design — explosive forward momentum and infectious anthemic energy.
+77,Spitfire,Sub Focus,drum & bass,intense,0.91,174.0,0.48,0.78,0.03,Powerful Sub Focus DnB with cinematic scope and relentless rhythm — an arena-level DnB anthem full of drama and power.
+78,Diplo Rhythm,Diplo,drum & bass,energetic,0.88,172.0,0.62,0.81,0.04,Energetic DnB-influenced production with dancehall elements and rolling bass — vibrant cross-genre and endlessly entertaining.
+79,Titan,Chase & Status,drum & bass,intense,0.93,174.0,0.40,0.77,0.02,Heavyweight Chase & Status DnB with anthemic breakdowns and crushing drops — relentless arena-ready intensity.
+80,Surrender,Netsky,drum & bass,happy,0.84,172.0,0.70,0.78,0.05,Melodic liquid DnB with uplifting chord progressions and warm bass lines — joyful and emotionally resonant on the floor.
+81,Scary Monsters and Nice Sprites,Skrillex,dubstep,intense,0.95,140.0,0.45,0.82,0.02,Skrillex's career-defining brostep anthem — abrasive alien bass wobbles and relentless drops that redefined electronic music.
+82,Bangarang,Skrillex,dubstep,energetic,0.93,110.0,0.60,0.84,0.03,Chaotic joy-filled dubstep banger with a memorable hook and Skrillex's signature shredded bass design — exhilarating and fun.
+83,Centipede,Knife Party,dubstep,intense,0.95,140.0,0.38,0.80,0.02,Aggressive brostep with a menacing build and an absolute devastator of a drop — maximum shock-value dancefloor impact.
+84,Bass Cannon,Flux Pavilion,dubstep,intense,0.94,140.0,0.42,0.81,0.02,Relentless bass-forward dubstep with a massive growling drop and pure kinetic force — a festival-stage destroyer.
+85,Ghosts N Stuff (Dubstep Remix),deadmau5,dubstep,intense,0.92,138.0,0.48,0.80,0.03,Bass-heavy dubstep rework of deadmau5's classic — punishing drops and mechanical precision for peak floor energy.
+86,Earthquake,Labrinth ft. Tinie Tempah,dubstep,energetic,0.91,140.0,0.55,0.82,0.08,Dubstep-pop hybrid with massive bass drops and polished mainstream crossover appeal — explosive and anthemic.
+87,Hold On,Rusko,dubstep,energetic,0.90,140.0,0.58,0.81,0.04,Wobble-heavy dubstep with playful bass design and a more joyful approach to the genre's characteristic aggression.
+88,I Can't Stop,Flux Pavilion,dubstep,energetic,0.93,140.0,0.55,0.83,0.02,Pure adrenaline dubstep with a hypnotic vocal loop and one of the most satisfying bass drops in the genre's history.
+89,Bonfire,Knife Party,dubstep,intense,0.94,140.0,0.40,0.81,0.02,Knife Party's relentless industrial dubstep with machine-gun bass and overwhelming sonic aggression — brutally effective.
+90,Kill Everybody,Skrillex,dubstep,intense,0.95,145.0,0.35,0.79,0.02,Skrillex at his most abrasive — deranged vocals and mutilated bass lines deliver maximum chaos and dancefloor devastation.
+91,Shatter,Flux Pavilion,dubstep,intense,0.92,140.0,0.42,0.80,0.02,Hard-hitting dubstep with shattering drops and compressed energy — designed to obliterate speakers and dance floors alike.
+92,Lullaby,Chase & Status ft. Tinie Tempah,dubstep,energetic,0.91,140.0,0.55,0.82,0.06,Polished dubstep-pop crossover with MC vocals and massive drops — accessible yet still carrying significant bass weight.
+93,Doomsday,Nero,dubstep,intense,0.93,140.0,0.38,0.80,0.03,Dark cinematic dubstep with an ominous build and a truly cataclysmic drop — appropriately named and utterly unrelenting.
+94,Crush on You,Nero,dubstep,moody,0.85,138.0,0.48,0.78,0.05,Melodic dubstep with brooding emotional undertones beneath aggressive bass — a rare introspective side of the genre.
+95,Get Up,Kaskade,dubstep,energetic,0.89,128.0,0.62,0.82,0.04,Festival-ready electronic crossover borrowing dubstep bass weight with more melodic and accessible production.
+96,Under the Knife,Roksonix,dubstep,intense,0.93,140.0,0.38,0.80,0.02,Heavy surgical dubstep with precision-engineered bass modulation and relentless mechanical intensity.
+97,Mountain,Flux Pavilion,dubstep,intense,0.91,140.0,0.45,0.80,0.03,Cinematic and brooding dubstep with towering drops and emotional weight — epic in scope and crushing in execution.
+98,Knife Party,Knife Party,dubstep,intense,0.94,140.0,0.40,0.81,0.02,Self-titled Knife Party track delivering the duo's most punishing festival-grade dubstep — relentless precision and impact.
+99,Electric Daisy Violin,Excision & Datsik,dubstep,intense,0.92,140.0,0.42,0.79,0.03,Violin-meets-dubstep fusion that contrasts classical beauty with devastating bass — unexpected and wildly effective.
+100,Rage Valley,Knife Party,dubstep,intense,0.95,140.0,0.36,0.80,0.02,One of the genre's most aggressive tracks — Knife Party at full ferocity with a drop that feels like controlled demolition.
+101,Levels,Avicii,edm,happy,0.90,126.0,0.82,0.87,0.05,Euphoric progressive house with a soaring piano sample and irresistible festival energy — the anthem of a generation.
+102,Animals,Martin Garrix,edm,intense,0.93,128.0,0.65,0.88,0.02,Ferocious festival EDM from a teenage Martin Garrix — savage synth leads and enormous drops that shook every stage.
+103,Scary Monsters and Nice Sprites,Skrillex,edm,intense,0.95,140.0,0.45,0.82,0.02,Genre-defining EDM crossover moment — Skrillex's brostep monstrosities launched a new era of festival culture.
+104,Don't You Worry Child,Swedish House Mafia,edm,happy,0.88,128.0,0.80,0.87,0.05,Emotionally charged progressive house farewell anthem — euphoric melodies and sing-along chorus perfect for festival crowds.
+105,Wake Me Up,Avicii,edm,happy,0.85,124.0,0.82,0.85,0.18,Country-tinged EDM fusion with folk elements and Aloe Blacc's powerful vocals — crossover brilliance that moved millions.
+106,Clarity,Zedd ft. Foxes,edm,energetic,0.90,128.0,0.72,0.86,0.04,Polished electro-house with emotional vocal performance and a serotonin-flooding drop — powerful and radio-perfect.
+107,Titanium,David Guetta ft. Sia,edm,intense,0.87,126.0,0.68,0.85,0.08,Anthemic EDM with Sia's powerhouse vocals and a bulletproof emotional core — uplifting resilience in electronic form.
+108,Turn Down for What,DJ Snake & Lil Jon,edm,intense,0.94,100.0,0.55,0.84,0.02,Maximalist trap-EDM hybrid with a thunderous repeated drop and sheer party-starting chaos — a cultural phenomenon.
+109,Lean On,Major Lazer & DJ Snake,edm,happy,0.84,98.0,0.78,0.86,0.12,Global EDM-pop crossover with dancehall flavors and MO's airy vocals — one of the most streamed songs of all time.
+110,Where Are Ü Now,Skrillex & Diplo ft. Justin Bieber,edm,moody,0.82,130.0,0.58,0.84,0.08,Innovative EDM production with manipulated vocals and emotional weight — a crossover that pushed the genre's emotional range.
+111,Waiting for Love,Avicii,edm,happy,0.88,128.0,0.80,0.86,0.06,Uplifting melodic EDM with a gospel-tinged vocal and radiant positivity — Avicii's optimism at its most infectious.
+112,The Middle,Zedd ft. Maren Morris,edm,happy,0.86,124.0,0.78,0.85,0.08,Infectious pop-EDM with country crossover appeal and an undeniable feel-good hook — bright warm and massively catchy.
+113,Boom,Tiësto & Sevenn,edm,energetic,0.92,128.0,0.70,0.88,0.02,Punishing festival EDM with a speaker-destroying drop and precise sonic impact — engineered for maximum crowd reaction.
+114,Tremor,Dimitri Vegas & Like Mike ft. Martin Garrix,edm,intense,0.94,128.0,0.60,0.87,0.02,Massive festival EDM collaboration — layered builds and seismic drops designed for the world's biggest stages.
+115,Encore,Knife Party,edm,intense,0.93,128.0,0.48,0.83,0.02,Aggressive electro-house with rave-inspired stabs and relentless energy — exactly what festival crowds demand more of.
+116,Pressure,Nicky Romero ft. Nadia Ali,edm,energetic,0.90,128.0,0.68,0.87,0.04,Pumping progressive house with seductive vocals and expertly engineered tension and release — textbook festival EDM.
+117,Reload,Sebastian Ingrosso & Tommy Trash,edm,intense,0.92,128.0,0.60,0.87,0.02,Hard-edged electro house with relentless energy and precision-drop engineering — a DJ tool built for maximum impact.
+118,Tsunami,DVBBS & Borgeous,edm,intense,0.93,128.0,0.60,0.87,0.02,Festival EDM built around a single overwhelming drop — minimal but devastatingly effective crowd-destruction device.
+119,Cannonball,Showtek ft. Matluck,edm,energetic,0.91,128.0,0.65,0.88,0.03,Hard-hitting big-room EDM with punching brass samples and festival-ready build-ups — loud proud and unashamed.
+120,Calling (Lose My Mind),Sebastian Ingrosso & Alesso,edm,energetic,0.90,128.0,0.68,0.87,0.05,Melodic progressive house with emotional peaks and powerful drops — emotional journey perfectly calibrated for festival stages.
+121,Around the World,Daft Punk,house,happy,0.87,121.0,0.78,0.90,0.04,Daft Punk's hypnotic house classic built on a single repeated vocal loop — repetition as euphoria in its purest form.
+122,Finally,Kings of Tomorrow,house,happy,0.85,125.0,0.82,0.89,0.05,Deep house gem with a soul-stirring gospel vocal and warm organic chord progressions — a timeless celebration of house music.
+123,Show Me Love,Steve Angello & Laidback Luke,house,energetic,0.88,128.0,0.76,0.89,0.04,Pounding electro-house rework of a classic — relentless drive and floor-filling energy for peak dance floor hours.
+124,I Feel Love,Donna Summer,house,energetic,0.86,120.0,0.80,0.91,0.04,Pioneering electronic disco classic that laid the blueprint for house music — futuristic pulsing and radiantly joyful.
+125,Your Love,Frankie Knuckles,house,happy,0.83,120.0,0.78,0.87,0.08,One of the founding documents of Chicago house — warm keyboards and soulful vocals from the godfather of the genre.
+126,Strings of Life,Derrick May,house,intense,0.88,126.0,0.65,0.85,0.04,Foundational Detroit techno/house with sweeping piano strings and relentless drive — a historic landmark of club music.
+127,Let Me Be Your Fantasy,Baby D,house,happy,0.87,130.0,0.82,0.90,0.04,Classic UK hardcore-influenced house anthem with ecstatic vocals and pure euphoric dancefloor bliss from the golden era.
+128,Music Sounds Better with You,Stardust,house,happy,0.88,124.0,0.82,0.91,0.05,Filter house at its most intoxicating — sliced guitar samples and irresistible groove in under five perfect minutes.
+129,Hey Hey Hey,Basement Jaxx,house,energetic,0.90,128.0,0.78,0.90,0.04,Wild eclectic house from Basement Jaxx packed with energy and personality — joyful chaotic and endlessly entertaining.
+130,Praise You,Fatboy Slim,house,happy,0.86,132.0,0.80,0.89,0.08,Soulful big beat house built on a gospel vocal sample — warm celebratory and enduringly feel-good after decades.
+131,Insane,Moby,house,moody,0.78,120.0,0.50,0.82,0.12,Moby's deep house with dark melodic undertones — hypnotic looping and emotionally ambiguous for the introspective dancer.
+132,Be Free,Ultra Naté,house,happy,0.85,128.0,0.82,0.90,0.06,Empowerment-themed deep house anthem with a gospel-influenced vocal and radiant uplifting energy on any dance floor.
+133,In My Arms,Mylo,house,happy,0.84,124.0,0.80,0.89,0.06,Filter house influenced by the French touch movement — warm chopped vocals and feel-good chord sequences.
+134,Midnight Marauder,Armand Van Helden,house,energetic,0.89,128.0,0.65,0.88,0.03,Driving New York house with propulsive bass and hypnotic vocal chops — slick dark and built for extended floor sets.
+135,Right Here Right Now,Fatboy Slim,house,energetic,0.88,132.0,0.72,0.89,0.06,Big beat house built on an iconic guitar loop — driving forward momentum and an irresistible feel of motion.
+136,Shake What Ya Mama Gave Ya,Basement Jaxx,house,happy,0.89,130.0,0.84,0.91,0.05,Exuberant funk-infused house from Basement Jaxx celebrating body confidence with horns percussion and pure infectious joy.
+137,You Make Me Feel (Mighty Real),Sylvester,house,happy,0.88,118.0,0.86,0.90,0.08,Proto-house disco classic with falsetto vocals and pounding four-on-the-floor drums — a foundational feel-good track.
+138,Do What You Feel,Joey Negro,house,happy,0.86,125.0,0.82,0.89,0.06,Warm classic house production with a motivating vocal hook and smooth organic groove — timeless feel-good energy.
+139,The Whistle Song,Frankie Knuckles,house,happy,0.84,124.0,0.76,0.88,0.07,Chicago house pioneer Frankie Knuckles delivers warm keyboard chords and soulful melody — deeply spiritual club music.
+140,Free,Ultra Naté,house,happy,0.87,130.0,0.84,0.91,0.05,Iconic house anthem with a soaring declaration of freedom — gospel-touched vocals and pounding beat fuel pure euphoria.
+141,Strings of Life,Derrick May,techno,intense,0.91,140.0,0.50,0.80,0.02,The founding document of Detroit techno — sweeping piano strings over relentless mechanical pulse that changed club music forever.
+142,Acid Trax,Phuture,techno,intense,0.90,130.0,0.38,0.78,0.02,The track that invented acid house and defined the Roland TB-303 sound — hypnotic repetitive and historically essential.
+143,Spastik,Plastikman,techno,focused,0.84,140.0,0.35,0.76,0.02,Richie Hawtin's minimalist techno masterpiece — precision-engineered hypnotic loop that rewards deep listening and focused states.
+144,Windowlicker,Aphex Twin,techno,moody,0.80,134.0,0.42,0.78,0.04,Aphex Twin's baroque techno masterwork — unsettling beautiful and technically dazzling with warped melodic undertones.
+145,Rhythm Is Rhythm (Strings of Life),Derrick May,techno,intense,0.90,140.0,0.52,0.79,0.02,Historic Detroit techno cornerstone blending classical piano with machine percussion — profound and endlessly influential.
+146,Emerge,Fischerspooner,techno,energetic,0.88,132.0,0.58,0.82,0.04,Electro-infused techno with theatrical delivery and cutting synth lines — aggressive stylish and ahead of its time.
+147,Hardcell,Ben Klock,techno,intense,0.93,145.0,0.35,0.77,0.01,Berlin techno at its most uncompromising — dark textural layers and crushing mechanical force for the deepest underground clubs.
+148,Substance,New Order,techno,moody,0.82,128.0,0.55,0.82,0.08,Post-punk meets electronic — warm melodic techno with emotional New Order atmosphere and irresistible dancefloor pull.
+149,Idealism,Alignment,techno,intense,0.92,144.0,0.38,0.77,0.02,Hard peak-time techno with industrial textures and relentless momentum — designed for the highest intensity club moments.
+150,Abandon,Chloe,techno,moody,0.86,138.0,0.40,0.78,0.03,Dark melodic techno with rich harmonic content and brooding atmosphere — emotionally complex and deeply immersive.
+151,I'll Be Your Friend,Robert Owens,techno,happy,0.83,128.0,0.72,0.84,0.06,Deep house-infused techno with a warm soulful vocal from the godfather of deep house vocals — joyful and spiritually uplifting.
+152,Obsessed,Surgeon,techno,intense,0.93,145.0,0.35,0.76,0.01,Industrial Birmingham techno — relentless functional and surgically precise — exactly what Surgeon does better than almost anyone.
+153,Binary Noise,Adam Beyer,techno,intense,0.92,145.0,0.38,0.77,0.01,Swedish techno heavyweight delivering machine-perfect peak-time power — dark angular and unrelentingly physical on the floor.
+154,Boiler,Surgeon,techno,intense,0.93,144.0,0.33,0.75,0.01,Searing Birmingham techno with industrial precision and a grinding mechancal intensity that defines the harder end of the genre.
+155,The Hunt,Jay Lumen,techno,intense,0.91,146.0,0.38,0.77,0.02,Dark hunting techno with a driving bass pulse and menacing atmospheric layers — perfectly functional peak-hour floor weapon.
+156,Punish,Truncate,techno,intense,0.93,148.0,0.33,0.76,0.01,Minimal industrial techno of brutal efficiency — relentless bass drum patterns and cold mechanical textures with zero compromise.
+157,Accelerator,The Future Sound of London,techno,intense,0.88,152.0,0.45,0.80,0.03,Breakbeat-infused techno from FSOL — chaotic urgent and abrasive with an almost violent forward momentum.
+158,Timeline,Speedy J,techno,focused,0.86,140.0,0.40,0.78,0.03,Dutch techno precision from Speedy J — hypnotic cyclic patterns and methodical layering for deep mental immersion.
+159,Bauplan,Paula Temple,techno,intense,0.94,150.0,0.30,0.76,0.01,Militant noise-infused techno from Paula Temple — aggressive layered and uncompromising with industrial noise design.
+160,Kode IV,Blawan,techno,intense,0.93,148.0,0.33,0.76,0.01,Hard rhythmic industrial techno — Blawan's signature deconstructed kicks and mechanical aggression at their most effective.
+161,Children,Robert Miles,trance,peaceful,0.80,134.0,0.70,0.84,0.06,Iconic dreamtrance classic with soft piano melodies and flowing builds — emotional transcendent and timelessly beautiful.
+162,Adagio for Strings,Tiësto,trance,intense,0.88,138.0,0.55,0.82,0.05,Tiësto's monumental orchestral trance — Barber's emotional string composition transformed into a floor-filling euphoric anthem.
+163,Sandstorm,Darude,trance,intense,0.94,136.0,0.62,0.88,0.02,The most recognizable trance melody ever recorded — relentless thundering and impossible to hear without pure adrenaline.
+164,Better Off Alone,Alice Deejay,trance,energetic,0.88,140.0,0.72,0.87,0.04,Euphoric Eurotrance with an endlessly catchy melodic hook and buoyant energy — a beloved late-90s crossover classic.
+165,Saltwater,Chicane,trance,peaceful,0.76,136.0,0.68,0.80,0.08,Ambient trance with ocean-inspired atmosphere and gentle emotional swells — calm beautiful and deeply relaxing.
+166,Silence,Delerium ft. Sarah McLachlan,trance,melancholic,0.82,136.0,0.52,0.83,0.06,Trance elevated by Sarah McLachlan's haunting vocals — emotional depth and ethereal beauty make this a transcendent experience.
+167,Age of Love,Age of Love,trance,intense,0.90,138.0,0.58,0.84,0.04,Classic 1990 proto-trance that invented much of the genre's vocabulary — relentless rave energy and historical importance.
+168,Café del Mar,Energy 52,trance,peaceful,0.72,132.0,0.65,0.80,0.10,Timeless deep trance with a hypnotic melodic progression and deeply meditative atmosphere — floor to chill-out room journey.
+169,Flat Beat,Mr. Oizo,trance,moody,0.85,130.0,0.45,0.82,0.04,Quirky electro-trance with a relentlessly repetitive square-wave hook and oddball personality — left-field and enduringly weird.
+170,The Sun & The Moon,Above & Beyond ft. Richard Bedford,trance,romantic,0.84,138.0,0.68,0.82,0.06,Emotional vocal trance from Above & Beyond — heartfelt lyrics and sweeping chord progressions create pure trance catharsis.
+171,We Came,Above & Beyond,trance,happy,0.87,138.0,0.78,0.85,0.05,Uplifting trance anthem celebrating the power of music to unite people — euphoric melodic and deeply communal.
+172,Communication,Armin van Buuren,trance,intense,0.90,140.0,0.60,0.85,0.04,Armin's peak-era trance weapon — driving bassline and hard melodic leads engineered for maximum floor impact and energy.
+173,Blue Fear,Armin van Buuren,trance,intense,0.91,140.0,0.48,0.83,0.03,One of Armin's earliest anthems — dark pulsing and relentlessly energetic with a menacing melodic core.
+174,Intuition,Lange,trance,energetic,0.89,140.0,0.65,0.84,0.04,Peak-era uplifting trance with hard driving production and a beautifully constructed melodic journey from tension to release.
+175,Offshore,Chicane,trance,peaceful,0.74,132.0,0.70,0.79,0.10,Gentle flowing trance from Chicane — melodic serenity and a sense of nautical drifting make this an ambient trance gem.
+176,Fragment,Paul van Dyk,trance,focused,0.86,140.0,0.55,0.83,0.05,Sophisticated melodic trance from Paul van Dyk — intelligent production and emotional melodic development reward deep listening.
+177,The Roxy Mix,Ferry Corsten,trance,intense,0.91,140.0,0.58,0.85,0.03,Dutch trance powerhouse from Ferry Corsten — relentless peak-time energy and precise melodic construction.
+178,Lost in London,Paul Oakenfold,trance,moody,0.83,136.0,0.50,0.82,0.06,Atmospheric trance with an urban nocturnal mood — Oakenfold's production brings emotional complexity to the dancefloor.
+179,Man With No Name,Man With No Name,trance,intense,0.90,140.0,0.55,0.84,0.04,Early UK trance with pulsing arpeggios and relentless driving energy — a foundational piece of the genre's evolution.
+180,Awakening,Luminary,trance,energetic,0.88,140.0,0.68,0.84,0.05,Uplifting emotional trance with a beautiful melodic arc and powerful builds — perfect cathartic release on the dance floor.
+181,HUMBLE.,Kendrick Lamar,rap,intense,0.90,150.0,0.42,0.82,0.04,Kendrick Lamar's ego-dismantling banger — sparse minimalist production and commanding delivery make every word land like a blow.
+182,Lose Yourself,Eminem,rap,intense,0.95,171.0,0.38,0.71,0.02,Eminem's career peak — razor-sharp storytelling over an urgent guitar loop; the ultimate anthem for seizing a crucial moment.
+183,Alright,Kendrick Lamar,rap,energetic,0.85,100.0,0.62,0.79,0.08,Jazzy socially conscious rap anthem with an infectious hook that became a generational protest chant — uplifting and defiant.
+184,SICKO MODE,Travis Scott,rap,intense,0.88,155.0,0.48,0.80,0.06,Multi-section rap epic with shifting beats and Travis Scott's hypnotic flow — unpredictable genre-bending and cinematic.
+185,N****s in Paris,Jay-Z & Kanye West,rap,energetic,0.92,115.0,0.60,0.82,0.04,Watch the Throne's most explosive banger — luxurious flexing over minimalist production with a crowd-igniting breakdown.
+186,C.R.E.A.M.,Wu-Tang Clan,rap,moody,0.72,94.0,0.38,0.68,0.12,Wu-Tang's street economics anthem — haunting soul sample and cold storytelling paint a vivid portrait of survival.
+187,Straight Outta Compton,N.W.A,rap,intense,0.88,108.0,0.42,0.78,0.08,N.W.A's incendiary declaration of identity — raw aggressive and historically essential as a documentation of West Coast reality.
+188,Jesus Walks,Kanye West,rap,intense,0.82,93.0,0.45,0.71,0.15,Kanye's spiritual gamble — gospel choir over military drums creating a powerful meditation on faith mortality and race in America.
+189,The Message,Grandmaster Flash,rap,moody,0.68,104.0,0.38,0.70,0.14,Rap's first great social document — unflinching portrait of urban decay with the iconic don't-push-me refrain.
+190,One More Chance,Notorious B.I.G.,rap,energetic,0.83,96.0,0.65,0.82,0.08,Biggie's effortless charisma and flow over a silky R&B production — smooth confident and deeply satisfying lyricism.
+191,Backseat Freestyle,Kendrick Lamar,rap,energetic,0.89,120.0,0.65,0.84,0.06,Youthful energy and precision flows from young Kendrick — raw ambition poured into a track that sounds like freedom itself.
+192,Money Trees,Kendrick Lamar,rap,chill,0.72,80.0,0.52,0.72,0.10,Atmospheric West Coast rap with a hypnotic soul sample and vivid neighborhood storytelling — mellow yet deeply affecting.
+193,m.A.A.d city,Kendrick Lamar,rap,intense,0.87,143.0,0.40,0.76,0.06,Cinematic and chaotic portrait of Compton — Kendrick's storytelling reaches its darkest and most vivid in this landmark track.
+194,Power,Kanye West,rap,intense,0.84,90.0,0.45,0.74,0.10,Kanye's grandiose self-examination — King Crimson sample and bombastic production frame a complex meditation on fame and ego.
+195,All Falls Down,Kanye West,rap,melancholic,0.74,87.0,0.45,0.72,0.28,Early Kanye at his most vulnerable — acoustic-infused reflection on materialism insecurity and systemic inequality.
+196,Award Tour,A Tribe Called Quest,rap,happy,0.80,95.0,0.68,0.80,0.15,ATCQ's jazz-rap brilliance — effortlessly cool flow over bouncing jazz samples celebrating artistic achievement and community.
+197,New York State of Mind,Nas,rap,moody,0.75,94.0,0.40,0.70,0.12,Nas's debut statement over piano jazz — vivid New York street poetry delivered with an ice-cold precision that still impresses.
+198,Shook Ones Part II,Mobb Deep,rap,intense,0.84,98.0,0.32,0.72,0.10,Queensbridge hardness at its peak — eerie piano loop and Prodigy's chilling first-person paranoia create rap's coldest track.
+199,Nuthin' But a G Thang,Dr. Dre ft. Snoop Dogg,rap,chill,0.78,100.0,0.68,0.82,0.10,West Coast G-funk blueprint — warm bass synthesizer and relaxed flows from Dre and Snoop define California cool.
+200,93 'Til Infinity,Souls of Mischief,rap,chill,0.73,95.0,0.65,0.76,0.15,Golden age hip-hop gem with a breezy jazz sample and youthful carefree confidence — the eternal sound of a perfect summer day.
+201,goosebumps,Travis Scott,trap,moody,0.82,130.0,0.48,0.82,0.06,Dark psychedelic trap with hypnotic production and Travis Scott's atmospheric flow — woozy dreamlike and deeply immersive.
+202,Bad and Boujee,Migos,trap,energetic,0.88,130.0,0.62,0.84,0.04,Migos' triplet-flow anthem with icy production and effortless swag — one of the defining trap songs of the 2010s.
+203,Magnolia,Playboi Carti,trap,moody,0.83,132.0,0.50,0.82,0.06,Minimal and hypnotic trap built on a subtle flute sample — Carti's effortless delivery makes something of nothing perfectly.
+204,Antidote,Travis Scott,trap,energetic,0.86,130.0,0.58,0.83,0.05,Syrupy slow-motion trap with hazy atmosphere and Travis Scott's melodic mumble — perfectly captures the Houston lean aesthetic.
+205,Mask Off,Future,trap,moody,0.82,150.0,0.45,0.80,0.08,Future's flute-led trap masterpiece — haunting melody and confessional subject matter create an iconic atmospheric track.
+206,Congratulations,Post Malone,trap,chill,0.72,123.0,0.62,0.78,0.12,Melodic trap with acoustic elements and reflective lyrics — Post Malone's come-up anthem wrapped in a warm hazy production.
+207,Rockstar,Post Malone ft. 21 Savage,trap,moody,0.80,160.0,0.42,0.78,0.08,Dark rock-inflected trap with gothic aesthetic and memorable hook — a crossover that redefined what trap could encompass.
+208,HIGHEST IN THE ROOM,Travis Scott,trap,moody,0.80,140.0,0.45,0.79,0.06,Psychedelic trap with swirling production and Travis Scott's distinctive melodic cadence — hazy euphoric and deeply immersive.
+209,XO Tour Llif3,Lil Uzi Vert,trap,melancholic,0.82,148.0,0.38,0.80,0.06,Emotional trap with emo-influenced themes and a massive melodic hook — raw vulnerability beneath the bass and 808s.
+210,Look Alive,BlocBoy JB ft. Drake,trap,energetic,0.86,138.0,0.58,0.84,0.04,Icy trap banger with minimal production and hard flows — pure mood and swag with an earworm hook from Drake.
+211,Lucid Dreams,Juice WRLD,trap,melancholic,0.78,84.0,0.35,0.76,0.10,Emo-trap with a sampled Sting melody and raw heartbreak lyrics — deeply felt youthful pain filtered through modern trap.
+212,Mo Bamba,Sheck Wes,trap,intense,0.90,112.0,0.40,0.78,0.08,Explosively raw trap with screaming ad-libs and visceral energy — a culturally significant dorm-room anthem of pure aggression.
+213,Stir Fry,Migos,trap,energetic,0.87,126.0,0.68,0.86,0.04,Smooth melodic trap with playful food metaphors and Migos' signature triplet flow — glossy bright and genuinely fun.
+214,Money in the Grave,Drake ft. Rick Ross,trap,moody,0.82,130.0,0.48,0.80,0.06,Dark atmospheric trap with Rick Ross's gravelly menace and Drake's melodic hooks — slow-burning and satisfyingly heavy.
+215,Pick Up the Phone,Young Thug & Travis Scott,trap,moody,0.80,134.0,0.50,0.81,0.05,Melodic trap with two of the genre's most distinctive voices intertwining over hazy production — effortlessly cool.
+216,Jumpman,Drake & Future,trap,energetic,0.87,140.0,0.58,0.84,0.04,Iconic trap cut from What a Time to Be Alive — minimal production and confident delivery make this a cultural touchstone.
+217,Wyclef Jean,Young Thug,trap,chill,0.76,130.0,0.60,0.80,0.08,Young Thug's signature melodic trap with playful vocal acrobatics and laid-back production — uniquely charming and cool.
+218,Beibs in the Trap,Travis Scott ft. NAV,trap,moody,0.83,130.0,0.45,0.81,0.06,Dark hazy trap with atmospheric synths and Travis Scott's signature moody cadence — midnight riding music at its finest.
+219,Drip Too Hard,Lil Baby & Gunna,trap,energetic,0.87,130.0,0.62,0.85,0.04,Smooth melodic trap with perfectly matched energies from Lil Baby and Gunna — effortlessly cool and confidently delivered.
+220,Walk It Talk It,Migos ft. Drake,trap,energetic,0.88,130.0,0.68,0.86,0.05,Party-ready melodic trap with Migos and Drake at their most fun — shiny production and inescapable hooks for good times.
+221,Superstition,Stevie Wonder,funk,energetic,0.88,100.0,0.82,0.90,0.15,Stevie Wonder's clavinet-driven funk masterpiece — superstitious groove wisdom and one of the greatest riffs ever conceived.
+222,Give Up the Funk,Parliament,funk,energetic,0.89,104.0,0.85,0.92,0.12,Parliament's mothership has landed — George Clinton's cosmic funk at its most celebratory; a pure invitation to get down.
+223,Get Up (I Feel Like Being a) Sex Machine,James Brown,funk,energetic,0.90,128.0,0.80,0.92,0.14,The Godfather of Soul at his most elemental — raw propulsive and impossible to resist as a physical command to dance.
+224,Thank You (Falettinme Be Mice Elf Agin),Sly & the Family Stone,funk,happy,0.85,98.0,0.78,0.88,0.18,Sly's slowed-down groove anthem celebrating authentic self-expression — psychedelic funky and timelessly uplifting.
+225,Pick Up the Pieces,Average White Band,funk,happy,0.84,110.0,0.78,0.87,0.18,Impeccably tight Scottish funk with a memorable brass-led riff and irresistible pocket groove — clean polished and endlessly fun.
+226,Jungle Boogie,Kool & the Gang,funk,energetic,0.88,116.0,0.82,0.91,0.12,Wild infectious funk with an iconic bass riff and primal jungle energy — Kool & the Gang at their most irresistibly raw.
+227,Play That Funky Music,Wild Cherry,funk,energetic,0.86,113.0,0.80,0.89,0.14,Rock-funk crossover with swagger and a guitar hook that refuses to let go — joyful self-aware and powerfully danceable.
+228,Flash Light,Parliament,funk,energetic,0.87,104.0,0.80,0.91,0.10,Bootsy Collins' iconic bass-driven Parliament funk — deep groove-heavy and spiritually communal with a hypnotic pulse.
+229,That Lady,The Isley Brothers,funk,moody,0.82,104.0,0.65,0.84,0.18,The Isley Brothers' psychedelic funk epic with Ernie Isley's wailing guitar and seductive groove — deeply atmospheric.
+230,Le Freak,Chic,funk,happy,0.86,120.0,0.84,0.90,0.12,Nile Rodgers' disco-funk perfection — the chic chord stab and deep groove are among the most joyful sounds ever recorded.
+231,Get Down on It,Kool & the Gang,funk,happy,0.85,116.0,0.82,0.90,0.12,Polished late-period Kool & the Gang funk — tight horn section and feel-good energy make this a reliable dancefloor activator.
+232,Brick House,Commodores,funk,energetic,0.87,100.0,0.78,0.89,0.14,The Commodores' tribute to a strong woman — funky rhythm guitar and confident brass create an instantly recognizable classic.
+233,Flashlight,Parliament,funk,energetic,0.88,104.0,0.79,0.91,0.10,P-Funk at its most hypnotic and bass-heavy — Bootsy's bass dominates while the collective groove carries everything forward.
+234,Fire,Ohio Players,funk,energetic,0.87,113.0,0.76,0.88,0.14,Ohio Players' sexiest funk production — smoldering groove with a magnificent horn arrangement and an irresistible feel.
+235,Shining Star,Earth Wind & Fire,funk,happy,0.86,118.0,0.84,0.88,0.14,Earth Wind & Fire's celebratory funk masterwork — tight horn stabs and affirmative lyrics radiate pure joy and self-belief.
+236,Ain't No Stopping Us Now,McFadden & Whitehead,funk,happy,0.85,116.0,0.86,0.89,0.14,Soul-funk anthem of resilience and momentum — uplifting horn-driven production and a message that never gets old.
+237,Living for the City,Stevie Wonder,funk,moody,0.82,105.0,0.55,0.79,0.20,Stevie Wonder's cinematic funk narrative about urban poverty — deeply felt socially powerful and musically immaculate.
+238,Signed Sealed Delivered,Stevie Wonder,funk,happy,0.84,116.0,0.86,0.89,0.24,Early Stevie Wonder funk-soul with infectious confidence — joyful delivery and feel-good groove age like fine wine.
+239,I Got You (I Feel Good),James Brown,funk,happy,0.89,168.0,0.88,0.88,0.18,James Brown at his most joyfully exuberant — electrifying screams horns and bounce make this pure musical happiness.
+240,Bustin' Loose,Chuck Brown,funk,energetic,0.88,116.0,0.82,0.91,0.12,Foundational go-go funk from DC — Chuck Brown's relentless percussive groove created a sound unique to Washington DC.
+241,Creep,Radiohead,alternative rock,melancholic,0.72,92.0,0.25,0.52,0.18,Radiohead's anthemic self-loathing classic — quiet-loud dynamics and Thom Yorke's raw vulnerability made outsiders feel seen.
+242,Smells Like Teen Spirit,Nirvana,alternative rock,intense,0.92,116.0,0.38,0.70,0.08,The song that ended the 80s — Kurt Cobain's anthem of alienated youth with its explosive dynamic shift defines an entire era.
+243,Black Hole Sun,Soundgarden,alternative rock,moody,0.76,96.0,0.28,0.54,0.22,Chris Cornell's surreal masterpiece — slow burning with dark dreamlike imagery and a hauntingly beautiful melody.
+244,Under the Bridge,Red Hot Chili Peppers,alternative rock,melancholic,0.62,84.0,0.38,0.55,0.38,Kiedis's deeply personal portrait of loneliness and addiction — gentle acoustic intro to a soaring emotional release.
+245,The Man Who Sold the World,Nirvana,alternative rock,moody,0.80,116.0,0.35,0.62,0.22,Nirvana's haunting Bowie cover from MTV Unplugged — stripped raw and emotionally devastaing in its acoustic simplicity.
+246,Wish You Were Here,Pink Floyd,alternative rock,melancholic,0.48,68.0,0.38,0.44,0.72,Pink Floyd's acoustic-led elegy for Syd Barrett — a quiet heartbreaking meditation on absence and lost connection.
+247,Hurt,Nine Inch Nails,alternative rock,sad,0.52,78.0,0.18,0.42,0.28,Trent Reznor's most devastatingly honest song — quiet and then shattering; Johnny Cash's cover proved its universal power.
+248,Personal Jesus,Depeche Mode,alternative rock,moody,0.80,116.0,0.45,0.70,0.18,Depeche Mode's gospel-blues hybrid — funky industrial guitar riff and a seductive vocal delivery create something truly unique.
+249,Everlong,Foo Fighters,alternative rock,intense,0.86,158.0,0.52,0.68,0.16,Dave Grohl's love song delivered at breakneck speed — passionate quiet-loud dynamics and an unforgettable double-time chorus.
+250,1979,The Smashing Pumpkins,alternative rock,melancholic,0.74,122.0,0.48,0.68,0.20,Dreamy Smashing Pumpkins meditation on youth and nostalgia — sequenced drums and hazy guitars evoke a beautiful lost time.
+251,Mr. Brightside,The Killers,alternative rock,intense,0.86,148.0,0.55,0.72,0.18,The Killers' paranoid jealousy epic — jangling indie guitars building to an anthemic emotional explosion still sung everywhere.
+252,Seven Nation Army,The White Stripes,alternative rock,intense,0.82,124.0,0.50,0.68,0.20,Jack White's bass-imitating guitar riff became one of the most recognized riffs on earth — minimal powerful and enduring.
+253,Float On,Modest Mouse,alternative rock,happy,0.78,134.0,0.68,0.72,0.18,Modest Mouse's accidental pop moment — jangly optimism and philosophical acceptance wrapped in an irresistibly bouncy riff.
+254,Maps,Yeah Yeah Yeahs,alternative rock,melancholic,0.65,108.0,0.30,0.55,0.25,Karen O's raw emotional plea — sparse and aching; one of indie rock's most heartbreaking and authentic vocal performances.
+255,Such Great Heights,The Postal Service,alternative rock,happy,0.76,120.0,0.72,0.72,0.14,Electronic-tinged indie pop with a warm romantic optimism — Ben Gibbard's earnest lyrics shimmer with digital clarity.
+256,Dog Days Are Over,Florence + the Machine,alternative rock,intense,0.84,126.0,0.65,0.72,0.22,Florence's explosive build from folk to full-band release — galloping harp and orchestral force create an overwhelming catharsis.
+257,Little Talks,Of Monsters and Men,alternative rock,energetic,0.82,128.0,0.72,0.75,0.28,Anthemic indie folk-rock with dual vocals and buoyant accordion-driven energy — joyful communal and impossible to ignore.
+258,Falling Slowly,Glen Hansard,alternative rock,sad,0.45,69.0,0.32,0.42,0.82,Oscar-winning folk-rock ballad from Once — raw intimate and emotionally overwhelming in its gentle acoustic simplicity.
+259,Take Me to Church,Hozier,alternative rock,intense,0.80,129.0,0.38,0.62,0.35,Hozier's fury at institutional hypocrisy wrapped in gospel-tinged rock — powerful sensual and morally charged throughout.
+260,Ho Hey,The Lumineers,alternative rock,happy,0.74,154.0,0.78,0.72,0.58,Folk-rock stomp with communal hand-claps and a warm romantic declaration — simple honest and instantly beloved everywhere.
+261,Stairway to Heaven,Led Zeppelin,classic rock,intense,0.78,82.0,0.42,0.52,0.35,Rock's greatest epic — an eight-minute journey from acoustic fingerpicking to thunderous full-band catharsis; utterly essential.
+262,Hotel California,Eagles,classic rock,moody,0.65,74.0,0.38,0.50,0.30,The Eagles' mysterious California gothic masterpiece — twin guitar solos and cinematic storytelling create an enduring rock myth.
+263,Born to Run,Bruce Springsteen,classic rock,energetic,0.88,167.0,0.62,0.72,0.12,Springsteen's stadium-rock declaration — saxophones guitars and pure Americana ambition make this the ultimate escape anthem.
+264,Bohemian Rhapsody,Queen,classic rock,intense,0.84,144.0,0.45,0.40,0.15,A six-minute rock opera spanning ballad opera and hard rock — Freddie Mercury's career-defining theatrical masterpiece.
+265,Comfortably Numb,Pink Floyd,classic rock,moody,0.58,62.0,0.35,0.42,0.30,Two of rock's greatest guitar solos frame Gilmour and Waters' portrait of emotional detachment and medicated isolation.
+266,Thunder Road,Bruce Springsteen,classic rock,energetic,0.80,106.0,0.60,0.62,0.30,Piano and harmonica open Springsteen's great American promise — intimate romantic and building to a communal car-window catharsis.
+267,Layla,Derek and the Dominos,classic rock,intense,0.80,116.0,0.50,0.62,0.22,Clapton's passionate declaration of unrequited love — screaming guitar intro and a beautiful piano coda in one perfect package.
+268,Smoke on the Water,Deep Purple,classic rock,intense,0.86,112.0,0.45,0.65,0.10,The most-learned guitar riff in history — Deep Purple's account of a real disaster creates a rock anthem of raw power.
+269,Go Your Own Way,Fleetwood Mac,classic rock,moody,0.82,136.0,0.55,0.70,0.18,Lindsey Buckingham's furious breakup rock from Rumours — jangly guitars and emotional tension make this a cathartic classic.
+270,Dream On,Aerosmith,classic rock,intense,0.78,96.0,0.42,0.56,0.28,Steven Tyler's operatic early Aerosmith — building from piano to screaming rock climax; an enduring meditation on ambition and time.
+271,More Than a Feeling,Boston,classic rock,happy,0.84,112.0,0.68,0.65,0.18,Boston's immaculate hard rock debut — gleaming layered guitars and Tom Scholz's wall of sound create pure feel-good classic rock.
+272,Sweet Home Alabama,Lynyrd Skynyrd,classic rock,happy,0.82,98.0,0.72,0.68,0.22,Southern rock anthem with iconic triple-guitar attack and a confident regional identity — enduringly beloved across generations.
+273,Don't Stop Believin',Journey,classic rock,happy,0.85,118.0,0.74,0.70,0.15,Journey's evergreen optimism anthem — piano intro to full-band euphoria with a message of hope that transcends generations.
+274,Life Is a Highway,Tom Cochrane,classic rock,happy,0.85,128.0,0.76,0.76,0.15,Canadian rock road-trip anthem with relentless forward momentum and sun-drenched optimism — perfect driving companion.
+275,Baker Street,Gerry Rafferty,classic rock,moody,0.64,106.0,0.50,0.55,0.30,The most famous saxophone riff in rock history carries a bittersweet reflection on city life dreams and disappointment.
+276,Roxanne,The Police,classic rock,moody,0.78,133.0,0.48,0.68,0.18,Sting's jealous lover's plea over a reggae-rock fusion — tense passionate and the sound of new wave at its most urgent.
+277,Carry On Wayward Son,Kansas,classic rock,intense,0.87,132.0,0.52,0.66,0.12,Progressive rock meets hard rock — multi-section tour de force with virtuosic playing and timeless theological undertones.
+278,Sultans of Swing,Dire Straits,classic rock,relaxed,0.62,149.0,0.65,0.60,0.30,Knopfler's fingerpicked guitar storytelling at its warmest — observational affectionate and showcasing one of rock's greatest voices.
+279,Light My Fire,The Doors,classic rock,moody,0.72,124.0,0.55,0.62,0.22,The Doors' break-through classic — Manzarek's organ intro Ray Robby and Jim's interplay create a hypnotic extended rock trip.
+280,Jump,Van Halen,classic rock,energetic,0.88,128.0,0.78,0.75,0.10,Eddie Van Halen's synthesizer prowess meets David Lee Roth's showmanship — irresistibly fun and still electrifying decades on.
+281,Back in Black,AC/DC,hard rock,intense,0.90,92.0,0.55,0.70,0.08,AC/DC's granite-hard tribute riff album — Brian Johnson's debut scream over Young's unforgettable riff; raw power perfected.
+282,Enter Sandman,Metallica,hard rock,intense,0.91,123.0,0.42,0.68,0.05,Metallica's mainstream breakthrough — haunting riff and nightmarish imagery delivered with maximum heaviness and precision.
+283,We Will Rock You,Queen,hard rock,energetic,0.84,81.0,0.60,0.55,0.12,Stadium-shaking stomp-clap rhythm and Freddie Mercury's defiant vocal — the ultimate audience participation rock anthem.
+284,Pour Some Sugar on Me,Def Leppard,hard rock,energetic,0.88,132.0,0.72,0.76,0.08,Def Leppard's glam-hard rock peak — layered production and anthemic hooks make this an enduring arena rock party classic.
+285,Livin' on a Prayer,Bon Jovi,hard rock,energetic,0.88,124.0,0.72,0.74,0.10,Bon Jovi's tale of working-class struggle with a key change singalong chorus — pure stadium rock energy and emotion.
+286,Paranoid,Black Sabbath,hard rock,intense,0.88,164.0,0.42,0.68,0.10,Sabbath's two-minute proto-metal classic — Iommi's riff Tony Ozzy's alienated lyric and Ward's drive create raw aggression.
+287,Crazy Train,Ozzy Osbourne,hard rock,intense,0.90,138.0,0.50,0.70,0.06,Randy Rhoads' iconic opening riff launches Ozzy's solo career with explosive energy — metal virtuosity accessible as rock.
+288,Highway to Hell,AC/DC,hard rock,energetic,0.90,116.0,0.60,0.72,0.08,AC/DC's Bon Scott-era pinnacle — driving rhythm guitar and carefree mortality anthem; rock and roll as pure gleeful joy.
+289,Kickstart My Heart,Mötley Crüe,hard rock,intense,0.93,168.0,0.58,0.72,0.06,Explosive Mötley Crüe hard rock inspired by Nikki Sixx's overdose — pure adrenaline aggression and arena rock showmanship.
+290,Walk This Way,Aerosmith,hard rock,energetic,0.88,116.0,0.68,0.78,0.12,Aerosmith's funky hard rock classic that bridged rock and hip-hop when Run-DMC remade it — infectiously groovy and alive.
+291,Thunderstruck,AC/DC,hard rock,intense,0.91,133.0,0.58,0.72,0.08,AC/DC's staccato thunder riff building from single guitar to full-band explosion — an iconic opening before any sporting event.
+292,Master of Puppets,Metallica,hard rock,intense,0.94,220.0,0.32,0.62,0.05,Metallica's thrash-metal masterpiece about addiction and control — eight relentless minutes of precision and power.
+293,You Shook Me All Night Long,AC/DC,hard rock,energetic,0.90,127.0,0.70,0.76,0.10,Brian Johnson's first great AC/DC performance — driving rock energy and cheeky double-entendre wrapped in perfect hard rock craft.
+294,Welcome to the Jungle,Guns N' Roses,hard rock,intense,0.90,126.0,0.48,0.68,0.08,Axl Rose's nightmarish welcome to LA — feral energy and Slash's screaming guitar intro make this among rock's most intense moments.
+295,Freebird,Lynyrd Skynyrd,hard rock,intense,0.80,148.0,0.52,0.60,0.18,Southern rock epic shifting from gentle ballad to face-melting extended guitar solo — the definitive crowd request of its era.
+296,Rock You Like a Hurricane,Scorpions,hard rock,intense,0.91,126.0,0.58,0.72,0.08,Scorpions' arena-rock hurricane — driving rhythm and Klaus Meine's soaring vocal create a perfectly calibrated rock machine.
+297,Living After Midnight,Judas Priest,hard rock,energetic,0.88,150.0,0.62,0.74,0.08,Judas Priest's heavy metal invitation to the night — polished driving and anthemic with Rob Halford's powerful delivery.
+298,Cherry Pie,Warrant,hard rock,energetic,0.88,136.0,0.72,0.76,0.10,Glam metal's most gleefully silly anthem — irresistibly hooky and fun as a time capsule of late-80s hard rock excess.
+299,Dr. Feelgood,Mötley Crüe,hard rock,energetic,0.88,123.0,0.65,0.74,0.10,Mötley Crüe's sophisticated hard rock peak — groove-based riffing and sober confidence replaced earlier chaos with real craft.
+300,Panama,Van Halen,hard rock,energetic,0.90,136.0,0.65,0.74,0.08,Eddie Van Halen's propulsive riff and DLR's theatrical delivery over an ambiguous car or girl narrative — pure driving energy.
+301,Do I Wanna Know?,Arctic Monkeys,indie rock,moody,0.74,85.0,0.38,0.62,0.18,Arctic Monkeys' slow-burning riff and Alex Turner's laconic cool make this one of the defining indie rock songs of the 2010s.
+302,R U Mine?,Arctic Monkeys,indie rock,intense,0.87,97.0,0.48,0.70,0.12,Crushing heavy riff with lustful urgency — Alex Turner's most aggressive vocal and one of the decade's best guitar songs.
+303,Take Me Out,Franz Ferdinand,indie rock,energetic,0.88,104.0,0.65,0.78,0.12,Franz Ferdinand's stop-start dancefloor indie classic — the gear change from verse to chorus is one of rock's great moments.
+304,Float On,Modest Mouse,indie rock,happy,0.78,134.0,0.68,0.72,0.18,Bittersweet optimism in indie rock form — jangly guitars and Isaac Brock's reassuring philosophy after life's small disasters.
+305,Kids,MGMT,indie rock,energetic,0.83,116.0,0.72,0.80,0.12,Psychedelic indie with synth-driven innocence and a hypnotic hook — MGMT capturing childhood wonder with modern production.
+306,What's Going On,Arcade Fire,indie rock,intense,0.80,138.0,0.52,0.68,0.18,Urgently political indie rock from The Suburbs era — Arcade Fire's communal sound fueling genuine social alarm.
+307,Wake Up,Arcade Fire,indie rock,intense,0.85,138.0,0.65,0.70,0.20,Arcade Fire's most cathartic anthem — building from indie intimacy to an overwhelming choir-and-orchestral explosion of energy.
+308,Two Weeks,Grizzly Bear,indie rock,peaceful,0.60,104.0,0.60,0.55,0.35,Intricate vocal harmonies and impressionistic guitar textures — Grizzly Bear at their most lush beautiful and hypnotic.
+309,Rebellion (Lies),Arcade Fire,indie rock,energetic,0.85,128.0,0.68,0.74,0.18,Arcade Fire's group shout-along climax from Funeral — communal grief turned into euphoric celebration of staying awake.
+310,Reptilia,The Strokes,indie rock,energetic,0.88,148.0,0.60,0.75,0.12,The Strokes' raw garage-rock at its most ferocious — Casablancas' cool detachment over a riff of pure urgent energy.
+311,Last Nite,The Strokes,indie rock,moody,0.82,140.0,0.55,0.72,0.18,Strokes indie cool with lo-fi production and casually brilliant guitar interplay — effortlessly hip and genuinely moving.
+312,Fluorescent Adolescent,Arctic Monkeys,indie rock,moody,0.80,130.0,0.55,0.72,0.15,Arctic Monkeys' wry portrait of faded passion and changing relationships — hooky wistful and perfectly observed.
+313,Obstacle 1,Interpol,indie rock,moody,0.78,120.0,0.35,0.62,0.18,Post-punk revival at its most atmospheric — dark bass guitar and Carlos Dengler's locked-in groove create deep tension.
+314,Slow Show,The National,indie rock,melancholic,0.52,96.0,0.32,0.48,0.32,Matt Berninger's baritone at its most heartbreaking — slow-building indie rock with devastating emotional payoff at the end.
+315,Bloodbuzz Ohio,The National,indie rock,melancholic,0.68,110.0,0.38,0.60,0.22,The National's anthemic homesickness — driving drumline and Berninger's yearning vocal create an unexpectedly moving song.
+316,Motion Picture Soundtrack,Radiohead,indie rock,sad,0.32,64.0,0.18,0.38,0.55,Radiohead's Kid A farewell — organ and harp create an otherworldly elegy that sounds like a goodbye from another dimension.
+317,In the Aeroplane Over the Sea,Neutral Milk Hotel,indie rock,melancholic,0.64,112.0,0.52,0.58,0.58,Eccentric indie folk-rock reaching for transcendence — Jeff Mangum's unhinged passion and surreal imagery feel utterly sincere.
+318,The Underdog,Spoon,indie rock,energetic,0.82,152.0,0.68,0.72,0.20,Spoon's triumphant horn-driven indie rock — bright warm and musically inventive with an irresistible brass-fueled momentum.
+319,Young Folks,Peter Bjorn and John,indie rock,happy,0.72,116.0,0.74,0.72,0.25,Whistled indie pop-rock hook that captured a generation — breezy romantic and effortlessly cool without trying too hard.
+320,Maps,Yeah Yeah Yeahs,indie rock,melancholic,0.65,108.0,0.30,0.55,0.25,Karen O's raw emotional intensity over sparse guitar — utterly heartfelt and one of indie rock's most treasured slow songs.
+321,One,Metallica,metal,intense,0.88,120.0,0.28,0.60,0.08,Metallica's anti-war masterpiece — from gentle acoustic sadness to thrashing fury; the definitive heavy metal statement.
+322,Paranoid,Black Sabbath,metal,intense,0.88,164.0,0.42,0.68,0.10,Sabbath's concise metal classic — Tony Iommi's riff Geezer Butler's bass and Ozzy's vocal create a perfect heavy metal song.
+323,Iron Man,Black Sabbath,metal,intense,0.86,76.0,0.35,0.58,0.10,The iconic detuned riff and Ozzy's vocal tell a time-travel tragedy — one of the most recognizable metal songs ever recorded.
+324,Holy Wars...The Punishment Due,Megadeth,metal,intense,0.94,185.0,0.30,0.62,0.04,Dave Mustaine's thrash-metal political fury — technically demanding and lyrically serious; thrash at its most sophisticated.
+325,Raining Blood,Slayer,metal,intense,0.96,215.0,0.22,0.58,0.03,Slayer's most relentless track — machine-gun double bass drums and serrated guitar riffs create absolute sonic warfare.
+326,Hallowed Be Thy Name,Iron Maiden,metal,intense,0.90,214.0,0.40,0.64,0.06,Iron Maiden's death-row narrative — building tension and galloping rhythms lead to one of metal's most celebrated guitar solos.
+327,Fade to Black,Metallica,metal,melancholic,0.78,116.0,0.28,0.52,0.18,Metallica's acoustic-to-electric journey into depression — vulnerable and then devastating; one of metal's most emotional songs.
+328,Cemetery Gates,Pantera,metal,moody,0.80,120.0,0.35,0.55,0.15,Pantera's tender-to-brutal metal epic — clean guitar intro and Dimebag Darrell's melodic sensibility reveal a more sensitive side.
+329,Black Label,Lamb of God,metal,intense,0.94,175.0,0.28,0.60,0.04,Groove metal bulldozer from Lamb of God — Randy Blythe's roar and the locked-in riff create visceral overwhelming heaviness.
+330,Chop Suey!,System of a Down,metal,intense,0.92,214.0,0.38,0.65,0.06,System of a Down's chaotic rock-metal hybrid — unpredictable tempo shifts and Serj Tankian's range make this endlessly surprising.
+331,B.Y.O.B.,System of a Down,metal,intense,0.95,230.0,0.35,0.66,0.04,Ferocious anti-war polka-metal from SOAD — breakneck tempo shifts and political rage delivered with explosive theatrical energy.
+332,The Trooper,Iron Maiden,metal,intense,0.92,186.0,0.50,0.68,0.06,Iron Maiden's Crimean War gallop — Steve Harris's driving bass and twin guitar harmonies define the classic NWOBHM sound.
+333,Cowboys from Hell,Pantera,metal,intense,0.93,184.0,0.42,0.64,0.05,Pantera's debut-defining groove metal — Dimebag's chugging riff and Phil Anselmo's snarl announce an era-defining heaviness.
+334,War Pigs,Black Sabbath,metal,intense,0.85,73.0,0.30,0.55,0.10,Sabbath's slow doom riff opening into a classic anti-war epic — dark heavy and politically resonant across every generation.
+335,Painkiller,Judas Priest,metal,intense,0.95,218.0,0.40,0.66,0.04,Judas Priest's speed-metal peak — Scott Travis' relentless double bass drums and Rob Halford's screaming high notes define heavy metal power.
+336,Battery,Metallica,metal,intense,0.95,212.0,0.35,0.64,0.06,Master of Puppets opener — acoustic intro exploding into thrash perfection with relentless circling riff and precision drumming.
+337,Pull Me Under,Dream Theater,metal,intense,0.88,136.0,0.38,0.60,0.08,Dream Theater's prog-metal debut — time signature complexity and emotional dynamics bring genuine depth to heavy music.
+338,Hangar 18,Megadeth,metal,intense,0.91,188.0,0.38,0.62,0.05,Rust in Peace highlight with alien conspiracy themes and a relentless series of dueling guitar solos — Megadeth's technical peak.
+339,Aces High,Iron Maiden,metal,intense,0.93,200.0,0.48,0.68,0.05,Iron Maiden's WWII air battle epic — Churchill speech intro gives way to galloping thrash speed at the band's most exciting.
+340,Killing in the Name,Rage Against the Machine,metal,intense,0.92,173.0,0.38,0.68,0.06,RATM's politically explosive debut — Tom Morello's unconventional guitar and Zack de la Rocha's fury create a rallying call.
+341,Anarchy in the U.K.,Sex Pistols,punk,intense,0.90,196.0,0.50,0.72,0.10,The opening shot of UK punk — raw provocative and deliberately offensive; a rallying cry for disaffected youth everywhere.
+342,God Save the Queen,Sex Pistols,punk,intense,0.91,190.0,0.42,0.70,0.10,The Pistols' coronation year provocation — banned but heard everywhere; punk's most culturally disruptive single moment.
+343,London Calling,The Clash,punk,energetic,0.88,165.0,0.55,0.75,0.12,The Clash expand punk into ska rockabilly and reggae — urgent apocalyptic and the start of punk's genre-blurring maturity.
+344,Should I Stay or Should I Go,The Clash,punk,energetic,0.87,113.0,0.62,0.76,0.12,The Clash's most accessible song — stripped rock guitar and a decisive dilemma create one of punk's most enduring sing-alongs.
+345,Basket Case,Green Day,punk,energetic,0.88,168.0,0.62,0.76,0.10,Billie Joe Armstrong's anxiety anthem — relentless pop-punk energy with raw confessional lyrics about feeling mentally unhinged.
+346,Blitzkrieg Bop,Ramones,punk,energetic,0.90,176.0,0.68,0.78,0.10,The Ramones' primal simplicity — hey ho let's go and barre chords at top speed; the foundational document of punk rock.
+347,Holiday,Green Day,punk,energetic,0.87,158.0,0.55,0.74,0.10,Green Day's American Idiot-era political urgency — anthemic punk-pop with driving energy and sharp anti-establishment sentiment.
+348,Sheena Is a Punk Rocker,Ramones,punk,energetic,0.89,176.0,0.70,0.80,0.10,The Ramones celebrate a girl choosing punk over the mainstream — fast joyful and a pure expression of subculture identity.
+349,I Wanna Be Sedated,Ramones,punk,energetic,0.90,190.0,0.65,0.79,0.10,Ramones' fastest and most delirious song — two-minute sprint of restlessness anxiety and punk catharsis with a shouted chorus.
+350,Complete Control,The Clash,punk,intense,0.89,185.0,0.50,0.74,0.10,The Clash fighting their label over artistic freedom — furious urgent and sonically charged with genuine anger and purpose.
+351,White Riot,The Clash,punk,intense,0.91,200.0,0.50,0.75,0.10,The Clash's debut 45-second sprint calling for white youth political action — short sharp and historically significant.
+352,Pretty Vacant,Sex Pistols,punk,intense,0.89,185.0,0.48,0.72,0.10,The Pistols' nihilistic lifestyle statement — deliberately empty and confrontational; Rotten's bored delivery is perfectly realized.
+353,Time Bomb,Rancid,punk,energetic,0.88,200.0,0.62,0.77,0.10,Rancid's ska-punk fusion with two-tone energy and rolling bass — catchy and urgent with a classic pop melody underneath.
+354,Teenage Kicks,The Undertones,punk,happy,0.88,186.0,0.72,0.79,0.12,John Peel's favourite record — pure euphoric teenage longing in under two minutes; perfect pop-punk with irresistible energy.
+355,Ever Fallen in Love,Buzzcocks,punk,energetic,0.87,178.0,0.62,0.76,0.12,Buzzcocks' romantic punk classic — tense articulate and surprisingly emotionally complex for a sub-three-minute punk song.
+356,Rise Above,Black Flag,punk,intense,0.90,200.0,0.45,0.72,0.08,Henry Rollins-era hardcore punk — physically intense minimalist and a rallying cry against conformity and authority.
+357,Damaged,Black Flag,punk,intense,0.89,160.0,0.32,0.68,0.08,Black Flag's slow-burning hardcore — unusually measured for the genre with a crushing weight and Rollins' raw desperation.
+358,My Generation,The Who,punk,energetic,0.86,190.0,0.58,0.76,0.14,Proto-punk speaking directly to youth culture — Daltrey's stutter and Entwistle's bass rumble create an enduring generational anthem.
+359,Teenage Lobotomy,Ramones,punk,energetic,0.91,186.0,0.62,0.78,0.10,Ramones at maximum velocity and absurdist humor — the perfectly named track that captures their gleeful two-minute aesthetic.
+360,Radio Clash,The Clash,punk,energetic,0.87,130.0,0.58,0.76,0.12,The Clash extending punk into dub and hip-hop territory — politically aware cross-cultural and years ahead of its time.
+361,Come as You Are,Nirvana,grunge,moody,0.68,120.0,0.42,0.60,0.20,Nirvana's clean-to-crunch dynamic with hypnotic bass intro and a deceptively gentle lyric beneath its unease and tension.
+362,Black Hole Sun,Soundgarden,grunge,moody,0.76,96.0,0.28,0.54,0.22,Chris Cornell's surreal masterpiece — dreamlike imagery and a hauntingly beautiful melody with deceptively dark undertones.
+363,Jeremy,Pearl Jam,grunge,intense,0.82,104.0,0.32,0.60,0.18,Pearl Jam's most direct emotional statement — Eddie Vedder's anguished vocal and Matt Cameron's drumming create real weight.
+364,Alive,Pearl Jam,grunge,intense,0.84,148.0,0.52,0.66,0.16,Pearl Jam's debut live staple — building Vedder vocal and Eddie's complex lyric about identity and survival; grunge at its most majestic.
+365,Would?,Alice in Chains,grunge,moody,0.82,108.0,0.28,0.58,0.18,AIC's tribute to Andrew Wood — crushing Layne Staley harmonies and Jerry Cantrell's downtuned riff create overwhelming sadness.
+366,Rooster,Alice in Chains,grunge,intense,0.80,102.0,0.30,0.55,0.18,Jerry Cantrell's tribute to his Vietnam veteran father — slow heavy and emotionally devastating with Staley's harmony vocals.
+367,Man in the Box,Alice in Chains,grunge,intense,0.85,115.0,0.32,0.62,0.15,Alice in Chains' crunching debut with Layne Staley's wailing and Cantrell's wa-wa guitar — claustrophobic and powerful.
+368,Teen Spirit,Nirvana,grunge,intense,0.92,116.0,0.38,0.70,0.08,The song that changed everything — Kurt Cobain's quiet-loud dynamic and the energy of disaffected youth captured in four minutes.
+369,Even Flow,Pearl Jam,grunge,intense,0.84,148.0,0.50,0.66,0.16,Pearl Jam's groove-heavy grunge with stone-cold guitar riff and Eddie Vedder's passionate delivery — urgently alive.
+370,Spoonman,Soundgarden,grunge,intense,0.88,130.0,0.45,0.68,0.12,Soundgarden's most rhythmically unusual grunge — odd time signatures and Chris Cornell's soaring vocals create something unique.
+371,Lithium,Nirvana,grunge,moody,0.78,122.0,0.45,0.65,0.18,Nirvana's most emotionally balanced song — oscillating between quiet vulnerability and explosive release with precision.
+372,Hunger Strike,Temple of the Dog,grunge,intense,0.80,108.0,0.38,0.58,0.22,Cornell and Vedder's supergroup duet — the contrast of their voices over heavy grunge creates a deeply moving rock experience.
+373,Say Hello 2 Heaven,Temple of the Dog,grunge,melancholic,0.65,88.0,0.28,0.50,0.30,Cornell's tender tribute to Andy Wood — quiet reflection building to emotional peak; grunge's most heartfelt farewell song.
+374,Down in a Hole,Alice in Chains,grunge,melancholic,0.62,90.0,0.22,0.48,0.28,AIC's acoustic-influenced grunge ballad — Staley's vocal harmonies and vulnerability create devastating emotional resonance.
+375,Runaway Train,Soul Asylum,grunge,melancholic,0.65,100.0,0.38,0.56,0.30,Soul Asylum's grunge-pop meditation on being lost — gentle acoustic verses and a searching emotional hook about running away.
+376,Creep,Radiohead,grunge,melancholic,0.72,92.0,0.25,0.52,0.18,Thom Yorke's howl of self-loathing — the quiet-loud dynamic and raw vulnerability made every outsider feel understood.
+377,Daughter,Pearl Jam,grunge,melancholic,0.68,92.0,0.35,0.55,0.30,Pearl Jam's gentle acoustic meditation on childhood trauma — understated production amplifies the quiet devastating emotional core.
+378,About a Girl,Nirvana,grunge,moody,0.74,120.0,0.52,0.62,0.35,Nirvana's most Beatles-influenced song — surprisingly tuneful and confessional; a melodic gem in an otherwise raw debut.
+379,Outshined,Soundgarden,grunge,intense,0.85,118.0,0.38,0.64,0.12,Cornell's vocal athleticism over Kim Thayil's heavy riff creates a grunge track of real power and emotional intensity.
+380,Soul to Squeeze,Red Hot Chili Peppers,grunge,melancholic,0.65,94.0,0.42,0.58,0.32,RHCP at their most tender — acoustic guitar and Kiedis's vulnerable lyric create a beautiful counterpoint to their usual energy.
+381,Dynamite,BTS,k-pop,happy,0.88,114.0,0.82,0.88,0.08,BTS's English-language disco-pop comeback — bright retro energy and joyful positivity delivered with their signature precision.
+382,FAKE LOVE,BTS,k-pop,moody,0.80,128.0,0.35,0.78,0.08,BTS's darkest pop production — brooding trap-influenced beats and theatrical emotional weight exploring self-deception in love.
+383,Kill This Love,BLACKPINK,k-pop,intense,0.88,130.0,0.55,0.82,0.06,BLACKPINK's military-march influenced banger — horn stabs and powerful drops create an empowering anthem of letting go.
+384,How You Like That,BLACKPINK,k-pop,energetic,0.88,130.0,0.60,0.84,0.04,BLACKPINK's triumphant return — powerful beats and the group's signature fierce fashion-forward attitude in anthemic form.
+385,Gee,Girls' Generation,k-pop,happy,0.85,135.0,0.82,0.88,0.06,Girls' Generation's infectious debut-era classic — upbeat pop perfection that defined second-generation K-pop's bright aesthetic.
+386,Growl,EXO,k-pop,energetic,0.87,125.0,0.68,0.86,0.08,EXO's smooth R&B-influenced K-pop — polished harmonies and synchronized choreography energy captured in a well-crafted pop song.
+387,Boy With Luv,BTS ft. Halsey,k-pop,happy,0.86,130.0,0.80,0.87,0.10,BTS celebrating small everyday love — bright vintage-inspired pop production and Halsey's addition create pure feel-good magic.
+388,TT,TWICE,k-pop,happy,0.87,130.0,0.82,0.88,0.06,TWICE's signature cuteness at its most irresistible — chanting chorus and perfectly crafted choreography hook endure beautifully.
+389,Fancy,TWICE,k-pop,energetic,0.85,125.0,0.75,0.86,0.08,TWICE's sophisticated stylistic evolution — synth-pop influenced production and confident delivery mark a defining artistic shift.
+390,Monster,EXO,k-pop,intense,0.87,128.0,0.55,0.84,0.06,EXO's dark charismatic banger — menacing production and powerful vocal performance create a compelling aura of intensity.
+391,Ddu-Du Ddu-Du,BLACKPINK,k-pop,energetic,0.88,134.0,0.62,0.85,0.05,BLACKPINK's most explosive intro — machine-gun percussion and bold statement production make this their signature power anthem.
+392,ON,BTS,k-pop,intense,0.88,152.0,0.58,0.82,0.08,BTS's cinematic military epic — powerful choreography energy captured in complex production with orchestral and drum-corps elements.
+393,Psycho,Red Velvet,k-pop,moody,0.84,130.0,0.52,0.84,0.06,Red Velvet's dark electro-pop masterwork — sophisticated layered production and an intoxicating obsession narrative.
+394,Dalla Dalla,ITZY,k-pop,energetic,0.88,128.0,0.68,0.86,0.05,ITZY's self-confidence anthem — high energy and a message of individuality delivered with youthful conviction and sharp choreography.
+395,WANNABE,ITZY,k-pop,energetic,0.87,125.0,0.72,0.86,0.06,ITZY embracing authentic self over social expectations — bouncy production and empowering message make this an instant classic.
+396,Next Level,aespa,k-pop,intense,0.86,100.0,0.55,0.82,0.06,aespa's genre-bending multiverse concept track — shifting from hip-hop to trance within one song with bold confident production.
+397,Butter,BTS,k-pop,happy,0.88,110.0,0.82,0.88,0.06,BTS's slick disco-funk summer anthem — silky smooth production and irresistible charm make this an effortlessly joyful pop song.
+398,Pink Venom,BLACKPINK,k-pop,intense,0.88,130.0,0.58,0.83,0.06,BLACKPINK's hybrid traditional-modern production — geomungo samples meets hip-hop beats in a boldly experimental comeback.
+399,Celebrity,IU,k-pop,happy,0.80,125.0,0.78,0.82,0.14,IU's love letter to fans and to herself — warm vintage-pop production and emotional sincerity create a deeply touching anthem.
+400,Rollin',Brave Girls,k-pop,happy,0.87,110.0,0.80,0.88,0.10,Brave Girls' unlikely viral hit years after release — retro summer pop with an irresistible hook and warm nostalgic energy.
+401,Take On Me,a-ha,synth-pop,happy,0.85,168.0,0.80,0.85,0.10,a-ha's MTV-defining synth-pop classic — propulsive arpeggio synths and a transcendent falsetto vocal capture pure 80s optimism.
+402,Don't You (Forget About Me),Simple Minds,synth-pop,moody,0.80,128.0,0.58,0.78,0.12,The Breakfast Club's defining anthem — yearning synth-pop with emotional depth and a bridge-raising chorus that never fades.
+403,Blue Monday,New Order,synth-pop,moody,0.84,133.0,0.48,0.86,0.04,Post-punk's greatest dance record — drum machine and sequencer precision create an electronic masterwork of stark beauty.
+404,When Doves Cry,Prince,synth-pop,moody,0.78,120.0,0.55,0.80,0.10,Prince's deliberately baseless minimalist production — strikingly unusual and emotionally raw with one of his finest vocals.
+405,Sweet Dreams (Are Made of This),Eurythmics,synth-pop,moody,0.80,126.0,0.45,0.80,0.08,Annie Lennox's icy cool vocal over Dave Stewart's propulsive synth — sinister glamour and ambition in perfect 80s pop form.
+406,Just Can't Get Enough,Depeche Mode,synth-pop,happy,0.85,130.0,0.80,0.85,0.08,Early Depeche Mode's purely joyful synth-pop — light airy and infectiously happy before their later darker artistic evolution.
+407,Personal Jesus,Depeche Mode,synth-pop,moody,0.80,116.0,0.45,0.78,0.12,Depeche Mode's blues-gospel-industrial hybrid — funky gospel riff and devotional lyric create something genuinely unusual.
+408,True,Spandau Ballet,synth-pop,romantic,0.55,96.0,0.65,0.60,0.18,Blue-eyed soul via synth-pop — Tony Hadley's warm baritone and romantic chord changes create a sophisticated adult pop masterpiece.
+409,Girls Just Want to Have Fun,Cyndi Lauper,synth-pop,happy,0.85,120.0,0.84,0.86,0.14,Cyndi Lauper's feminist fun anthem — joyful synthesizer pop and irresistible personality make this enduringly uplifting.
+410,Tainted Love,Soft Cell,synth-pop,moody,0.80,122.0,0.38,0.80,0.08,Soft Cell's seductive electro-pop cover — cold synthesizers and Marc Almond's emotional delivery make this a timeless masterpiece.
+411,Come On Eileen,Dexys Midnight Runners,synth-pop,energetic,0.86,145.0,0.80,0.84,0.22,Celtic-pop-synth hybrid — irresistible tempo change and group vocal energy make this one of the 80s' most beloved tracks.
+412,Vienna,Ultravox,synth-pop,moody,0.65,124.0,0.40,0.65,0.15,Ultravox's cold European synth-pop epic — cinematic atmosphere and Midge Ure's detached vocal create something genuinely special.
+413,Enola Gay,Orchestral Manoeuvres in the Dark,synth-pop,moody,0.82,130.0,0.50,0.82,0.06,OMD's synth-pop about the Hiroshima bomber — deceptively upbeat melody carrying deeply dark historical subject matter.
+414,Cars,Gary Numan,synth-pop,moody,0.75,124.0,0.38,0.72,0.08,Gary Numan's android isolation — cold mechanical synthesizers and a riff of industrial precision define post-human pop music.
+415,Obsession,Animotion,synth-pop,moody,0.78,128.0,0.50,0.80,0.08,Dual-vocal synth-pop about consuming romantic obsession — sleek cold production perfectly matches the subject's dark intensity.
+416,Smalltown Boy,Bronski Beat,synth-pop,melancholic,0.75,140.0,0.30,0.78,0.08,Jimmy Somerville's falsetto tells a tale of gay rejection and escape — emotionally devastating despite the driving dance production.
+417,West End Girls,Pet Shop Boys,synth-pop,moody,0.70,105.0,0.38,0.72,0.10,Pet Shop Boys' deadpan class-system meditation — minimal production and wry observation make this deceptively deep pop art.
+418,Fade to Grey,Visage,synth-pop,moody,0.72,118.0,0.38,0.75,0.08,Steve Strange's new romantic synth-pop with French verses — icy glamour and gothic atmosphere from the Blitz era of pop art.
+419,Everybody Wants to Rule the World,Tears for Fears,synth-pop,moody,0.78,116.0,0.55,0.78,0.14,Tears for Fears' elegant power struggle — beautiful melodic synth-pop with surprisingly dark subject matter about control and desire.
+420,Head Like a Hole,Nine Inch Nails,synth-pop,intense,0.92,130.0,0.40,0.80,0.04,Trent Reznor's industrial synth-pop fury against capitalism — abrasive confrontational and technically innovative for 1989.
+421,As It Was,Harry Styles,dance pop,happy,0.84,174.0,0.72,0.84,0.16,Harry Styles' shimmering 80s-influenced pop — upbeat production contrasting melancholy lyrics about moving on after change.
+422,Levitating,Dua Lipa,dance pop,happy,0.88,103.0,0.80,0.88,0.12,Dua Lipa's Future Nostalgia highlight — disco-pop perfection with a lunar romance theme and absolutely irresistible groove.
+423,Don't Start Now,Dua Lipa,dance pop,energetic,0.86,124.0,0.72,0.86,0.10,Funky bass-driven pop with sharp breakup attitude — Dua Lipa at her most confident and stylistically cohesive.
+424,Blinding Lights,The Weeknd,dance pop,energetic,0.88,171.0,0.73,0.90,0.06,Synthwave-infused dance pop with massive chorus and nostalgic drive — one of the best-charting songs of the streaming era.
+425,Shake It Off,Taylor Swift,dance pop,happy,0.88,160.0,0.80,0.88,0.12,Taylor Swift's cheerleader dance-pop with big band-meets-pop production — pure cathartic fun about ignoring criticism.
+426,Bad Guy,Billie Eilish,dance pop,moody,0.68,135.0,0.55,0.78,0.06,Billie Eilish's bass-drop minimalism — playful darkness and unexpected swagger wrapped in an infectious pop production.
+427,Uptown Funk,Mark Ronson ft. Bruno Mars,dance pop,energetic,0.90,115.0,0.84,0.90,0.12,Retro funk-pop triumph — polished contemporary production honoring James Brown while launching a viral dance phenomenon.
+428,Can't Stop the Feeling,Justin Timberlake,dance pop,happy,0.88,113.0,0.84,0.90,0.10,JT's pure-joy dance pop designed for the broadest possible audience — irresistible groove and feel-good purpose fulfilled perfectly.
+429,happy,Pharrell Williams,dance pop,happy,0.86,160.0,0.96,0.88,0.14,Pharrell's Oscar-winning soul-pop anthem — deceptively simple with a melody and message that genuinely makes listeners smile.
+430,Physical,Dua Lipa,dance pop,energetic,0.87,123.0,0.76,0.88,0.08,Dua Lipa's 80s aerobics-inspired pop-rock — pulsing synths and workout energy delivered with stylish confidence.
+431,Dance Monkey,Tones and I,dance pop,energetic,0.82,98.0,0.68,0.84,0.10,Tones and I's breakthrough with an unusual vocal style — quirky euphoric dance-pop with an unusual indie spirit.
+432,Watermelon Sugar,Harry Styles,dance pop,happy,0.80,95.0,0.72,0.84,0.14,Sun-drenched vintage pop-rock with a sensual summer metaphor — warm effortless and supremely enjoyable.
+433,Save Your Tears,The Weeknd,dance pop,moody,0.80,118.0,0.58,0.82,0.08,The Weeknd's synth-pop regret ballad — melancholic subject matter delivered over a buoyant danceable production.
+434,Flowers,Miley Cyrus,dance pop,happy,0.84,118.0,0.76,0.86,0.10,Miley's self-love anthem recontextualizing a Bruno Mars song — confident bright and cathartic in its message of independence.
+435,About Damn Time,Lizzo,dance pop,happy,0.88,108.0,0.84,0.88,0.10,Lizzo's funky self-affirmation — disco-pop with big brass energy and an empowering message about taking up space joyfully.
+436,Kill Bill,SZA,dance pop,moody,0.74,90.0,0.42,0.78,0.12,SZA's darkly funny obsession song over smooth pop production — casually menacing vocal delivery makes this uniquely compelling.
+437,Anti-Hero,Taylor Swift,dance pop,moody,0.74,97.0,0.52,0.76,0.14,Taylor Swift's Midnights centerpiece — vulnerable self-deprecating lyrics over moody synth-pop create a strikingly honest pop song.
+438,Unholy,Sam Smith ft. Kim Petras,dance pop,moody,0.79,131.0,0.42,0.82,0.08,Dark cabaret-influenced dance pop — theatrical production and boundary-pushing themes wrapped in a gleefully shocking package.
+439,Cruel Summer,Taylor Swift,dance pop,energetic,0.88,170.0,0.68,0.86,0.08,Taylor Swift's synth-pop panic attack about new love — racing heart energy and bridge-screaming catharsis make this special.
+440,Espresso,Sabrina Carpenter,dance pop,happy,0.82,104.0,0.78,0.84,0.12,Sabrina Carpenter's irresistible retro pop swagger — confident witty and effortlessly cool with a pun-filled breezy hook.
+441,Holocene,Bon Iver,art pop,melancholic,0.40,76.0,0.45,0.42,0.55,Justin Vernon's most cinematic track — expansive and spatial with stunning falsetto and a profound sense of temporal vastness.
+442,Teen Dream,Beach House,art pop,melancholic,0.45,78.0,0.42,0.45,0.48,Beach House's shimmer-pop — Victoria Legrand's organ-drenched dream-pop creates a hazy beautiful adolescent melancholy.
+443,Weird Fishes/Arpeggi,Radiohead,art pop,moody,0.68,96.0,0.42,0.60,0.30,In Rainbows highlight with interlocking guitar arpeggios building to an overwhelming rhythmic wave — Radiohead at their most oceanic.
+444,Breathe (In the Air),Pink Floyd,art pop,peaceful,0.35,62.0,0.55,0.38,0.50,The Dark Side of the Moon's opening breath — pastoral Gilmour guitar and Roger Waters' musings on time and life open the masterpiece.
+445,Vienna,Ultravox,art pop,moody,0.65,124.0,0.40,0.65,0.15,Ultravox's cold European art-pop epic — cinematic and melancholic with Midge Ure delivering detached emotional precision.
+446,What's Going On,Marvin Gaye,art pop,melancholic,0.55,98.0,0.52,0.62,0.28,Marvin Gaye's political soul symphony — layered vocals and orchestral textures create a landmark of meaningful pop art.
+447,How Soon Is Now?,The Smiths,art pop,moody,0.62,108.0,0.28,0.55,0.18,Morrissey's desperate plea over Johnny Marr's tremolo guitar — dark romantic and uniquely atmospheric in indie pop history.
+448,Running Up That Hill,Kate Bush,art pop,intense,0.76,130.0,0.50,0.70,0.16,Kate Bush's gender-swap bargain with God — layered production and her unique vocal create one of art pop's greatest moments.
+449,Cocoon,Björk,art pop,peaceful,0.38,60.0,0.52,0.42,0.58,Björk's intimate vocal textures over minimal production — deeply personal and emotionally vulnerable in the most extraordinary way.
+450,Big Science,Laurie Anderson,art pop,moody,0.38,80.0,0.38,0.40,0.40,Laurie Anderson's spoken-word synth minimalism — experimental and conceptually rich; art pop as genuine conceptual art practice.
+451,Bachelorette,Björk,art pop,intense,0.72,126.0,0.48,0.60,0.20,Björk's Homogenic electronic orchestral epic — strings and beats interweave around a complex romantic narrative with cinematic scope.
+452,The Power of Love,Kate Bush,art pop,romantic,0.60,115.0,0.62,0.55,0.30,Kate Bush's lush orchestral ballad — rich warm production and her distinctive vocal make this a genuinely moving love declaration.
+453,Heartbeats,The Knife,art pop,moody,0.68,120.0,0.52,0.68,0.14,The Knife's cold synth-pop reinterpretation of the José González song — icy distance and strange beauty in equal measure.
+454,The Suburbs,Arcade Fire,art pop,melancholic,0.58,106.0,0.48,0.58,0.28,Win Butler's meditation on suburban memory — building slowly to an emotional understanding of childhood and loss of innocence.
+455,Videotape,Radiohead,art pop,sad,0.30,72.0,0.22,0.32,0.38,In Rainbows' final meditation — sparse piano and drums under Thom Yorke's final valediction; quietly devastating and beautiful.
+456,Welcome to the Machine,Pink Floyd,art pop,moody,0.45,78.0,0.30,0.40,0.25,Synthesizer-driven critique of the music industry — unsettling mechanistic and a rare moment where Pink Floyd got overtly political.
+457,The Boy in the Bubble,Paul Simon,art pop,energetic,0.75,128.0,0.68,0.72,0.28,Paul Simon's Graceland opener — mbaqanga guitar and accordion over prophetic lyrics about acceleration and modernity.
+458,A Change Is Gonna Come,Sam Cooke,art pop,melancholic,0.48,80.0,0.42,0.52,0.38,Sam Cooke's orchestral civil rights anthem — stately beautiful and historically enormous in its emotional and political weight.
+459,Strange Fruit,Billie Holiday,art pop,sad,0.22,50.0,0.18,0.30,0.70,Billie Holiday's antilynching masterpiece — devastating subject matter and her raw vulnerable voice create something almost unbearable.
+460,This Must Be the Place,Talking Heads,art pop,happy,0.72,116.0,0.72,0.70,0.22,David Byrne's unusual love song — awkward and tender with a beautiful chord progression and genuine emotional warmth.
+461,Take Me Home Country Roads,John Denver,country,happy,0.75,120.0,0.80,0.72,0.58,John Denver's ode to West Virginia — warm acoustic folk-country with a singalong chorus that captures homesick longing perfectly.
+462,Friends in Low Places,Garth Brooks,country,happy,0.80,126.0,0.78,0.78,0.38,Garth Brooks' barroom anthem of dignified rejection — warm fiddle steel guitar and a deeply satisfying rebellious chorus.
+463,I Will Always Love You,Dolly Parton,country,romantic,0.60,88.0,0.70,0.55,0.65,Dolly Parton's original farewell classic — tender acoustic country with a beauty that Whitney Houston's cover could only amplify.
+464,The Gambler,Kenny Rogers,country,chill,0.55,104.0,0.68,0.60,0.55,Kenny Rogers' parable of wisdom — warm voice and poker metaphors for life choices make this an enduring piece of country philosophy.
+465,Ring of Fire,Johnny Cash,country,energetic,0.82,126.0,0.72,0.76,0.38,Cash's mariachi-brass love song — unusual production choice and June's co-writing make this one of country music's great originals.
+466,Jolene,Dolly Parton,country,melancholic,0.65,105.0,0.38,0.62,0.60,Dolly's desperate plea to a more beautiful woman — simple heartfelt and emotionally devastating; one of country's finest songs.
+467,Man in Black,Johnny Cash,country,moody,0.58,112.0,0.40,0.60,0.55,Cash's political self-definition — sparse production and direct moral clarity make this country music's most dignified statement.
+468,Wagon Wheel,Old Crow Medicine Show,country,happy,0.80,158.0,0.80,0.80,0.52,Roots country road-trip anthem with acoustic energy and communal spirit — OCMS built a Dylan fragment into a beloved modern classic.
+469,Blue Eyes Crying in the Rain,Willie Nelson,country,melancholic,0.42,96.0,0.35,0.50,0.80,Willie Nelson's most tender performance — solo acoustic guitar and his iconic weathered voice create devastating simplicity.
+470,Crazy,Willie Nelson,country,melancholic,0.48,97.0,0.42,0.52,0.70,Willie Nelson's country standard — Patsy Cline made it famous but Nelson's own reading remains the most soulfully broken version.
+471,He Stopped Loving Her Today,George Jones,country,sad,0.38,85.0,0.25,0.45,0.65,Often called country music's greatest song — George Jones' vocal performance about lifelong devotion is simply overwhelming.
+472,Coal Miner's Daughter,Loretta Lynn,country,melancholic,0.62,130.0,0.55,0.65,0.60,Loretta Lynn's autobiographical pride — detailed portrait of Kentucky mountain poverty told with dignity warmth and direct clarity.
+473,Strawberry Wine,Deana Carter,country,melancholic,0.55,104.0,0.48,0.58,0.58,Country coming-of-age classic — Deana Carter's warm voice and bittersweet first love narrative feel timelessly authentic.
+474,Before He Cheats,Carrie Underwood,country,intense,0.84,135.0,0.52,0.74,0.22,Carrie Underwood's revenge fantasy — hard country-pop production and powerful vocal create one of the genre's most satisfying hits.
+475,Need You Now,Lady Antebellum,country,romantic,0.68,108.0,0.55,0.65,0.35,Midnight-hour duet about drunk dialing — pop-country crossover with beautiful harmonies and emotionally relatable vulnerability.
+476,Body Like a Back Road,Sam Hunt,country,happy,0.78,96.0,0.72,0.80,0.28,Sam Hunt's contemporary country-pop hybrid — relaxed summer groove and romantic metaphor feel fresh and endlessly listenable.
+477,Humble and Kind,Tim McGraw,country,peaceful,0.50,80.0,0.65,0.52,0.60,Tim McGraw's parental advice song — warm understated production and a sincere moral message create a genuinely moving country ballad.
+478,Fast Car,Tracy Chapman,country,melancholic,0.62,100.0,0.42,0.60,0.62,Tracy Chapman's folk-country escape story — deceptively simple guitar and yearning vocal create one of music's most moving narratives.
+479,Tequila,Dan + Shay,country,romantic,0.70,105.0,0.62,0.68,0.35,Contemporary country-pop love song — smooth harmonies and an emotional summer memory recall narrative with wide crossover appeal.
+480,Dust on the Bottle,David Lee Murphy,country,happy,0.75,126.0,0.74,0.72,0.45,Mid-90s country with a warm acoustic groove — charming romance metaphor and relaxed fiddle production create genuine country warmth.
+481,I Am a Man of Constant Sorrow,Stanley Brothers,bluegrass,melancholic,0.58,155.0,0.30,0.58,0.85,The original bluegrass sorrow song — raw a cappella-style harmonies and lonesome banjo create an ancient-feeling Appalachian elegy.
+482,Rocky Top,Flatt and Scruggs,bluegrass,happy,0.82,170.0,0.82,0.78,0.88,The definitive Tennessee bluegrass anthem — Earl Scruggs' rapid three-finger banjo roll and a soaring vocal make this irresistible.
+483,Foggy Mountain Breakdown,Flatt and Scruggs,bluegrass,energetic,0.88,235.0,0.72,0.80,0.90,Earl Scruggs' banjo showcase — the defining instrumental of bluegrass tradition; dazzling precise and essentially joyful.
+484,Nine Pound Hammer,Bill Monroe,bluegrass,energetic,0.82,160.0,0.68,0.75,0.85,Bill Monroe's driving acoustic breakneck energy — proto-bluegrass coal mining song with Monroe's distinctive high lonesome tenor.
+485,Blue Moon of Kentucky,Bill Monroe,bluegrass,melancholic,0.65,168.0,0.55,0.68,0.88,Bill Monroe's original that Elvis covered — wistful lonesome and historically essential as a document of bluegrass origins.
+486,Little Maggie,Old Crow Medicine Show,bluegrass,energetic,0.84,185.0,0.60,0.78,0.85,Traditional bluegrass about a drinking woman — fast picking and old-time vocal style create an authentically raw experience.
+487,Wagon Wheel,Darius Rucker,bluegrass,happy,0.80,158.0,0.80,0.80,0.52,Acoustic road-trip roots music with warm banjo-driven production and a communal spirit that crosses genre boundaries.
+488,Will the Circle Be Unbroken,Carter Family,bluegrass,melancholic,0.45,115.0,0.50,0.55,0.90,The Carter Family's funeral hymn — simple acoustic guitar and tight family harmonies create a moving portrait of grief and faith.
+489,Midnight Special,Traditional,bluegrass,melancholic,0.62,150.0,0.45,0.65,0.85,Traditional prison-escape dream song — passed through bluegrass folk and blues with longing and the universal desire for freedom.
+490,In the Pines (Black Girl),Leadbelly,bluegrass,melancholic,0.55,128.0,0.35,0.60,0.88,Leadbelly's chilling traditional song — sparse guitar and haunting lyric about disappearance; later made famous by Nirvana.
+491,Salt Creek,Bill Monroe,bluegrass,energetic,0.86,220.0,0.68,0.80,0.88,Monroe's blazing instrumental — intricate mandolin and banjo interplay at dizzying speed demonstrating bluegrass at its most virtuosic.
+492,Ashokan Farewell,Jay Ungar,bluegrass,melancholic,0.35,60.0,0.38,0.42,0.92,The haunting fiddle tune from Ken Burns' Civil War — achingly beautiful and slow with a profound sense of loss and reflection.
+493,Old Joe Clark,Various Artists,bluegrass,energetic,0.84,200.0,0.72,0.80,0.88,Classic old-time fiddle tune — fast loose and endlessly variable as a session standard that captures communal music-making joy.
+494,Clinch Mountain Backstep,Stanley Brothers,bluegrass,energetic,0.85,225.0,0.65,0.78,0.90,Carter Stanley's banjo showcase — technically dazzling and raw with the Stanley Brothers' more somber Appalachian aesthetic.
+495,Man of Constant Sorrow,Ralph Stanley,bluegrass,melancholic,0.52,140.0,0.28,0.55,0.88,Ralph Stanley's solo a cappella reading — ancient unaccompanied voice conveying bottomless lonesome sorrow and mountain dignity.
+496,Will You Miss Me When I'm Gone,Carter Family,bluegrass,melancholic,0.42,108.0,0.40,0.52,0.90,Carter Family's tender farewell question — simple guitar and family harmonies carry the weight of impermanence and love.
+497,Cripple Creek,Traditional,bluegrass,happy,0.82,185.0,0.78,0.78,0.88,Joyful old-time fiddle tune celebrating drinking and romance — fast loose and a perennial opening number at acoustic sessions.
+498,Shady Grove,Doc Watson,bluegrass,melancholic,0.52,120.0,0.38,0.55,0.90,Doc Watson's gentle modal picking — ancient Appalachian melody on flat-top guitar with a beautiful melancholy and timeless quality.
+499,Deep River Blues,Doc Watson,bluegrass,melancholic,0.55,120.0,0.42,0.58,0.88,Doc Watson's blues-infused finger-picking — technically brilliant and emotionally affecting; a bridge between blues and bluegrass.
+500,Pretty Polly,Dock Boggs,bluegrass,sad,0.50,132.0,0.22,0.55,0.90,Dock Boggs' chilling murder ballad on banjo — ancient dark and deeply unsettling; traditional Appalachian storytelling at its starkest.
+501,This Land Is Your Land,Woody Guthrie,americana,happy,0.65,118.0,0.75,0.65,0.80,Woody Guthrie's democratic folk anthem — deceptively simple and radical; a challenge to corporate America dressed as a children's song.
+502,American Pie,Don McLean,americana,moody,0.68,132.0,0.52,0.60,0.48,Don McLean's epic musical history of rock and roll — eight minutes of cryptic Americana nostalgia and cultural mourning.
+503,Helplessness Blues,Fleet Foxes,americana,melancholic,0.55,138.0,0.45,0.55,0.70,Fleet Foxes' most emotionally direct statement — searching questions about purpose and identity over rich Appalachian harmonies.
+504,Tupelo Honey,Van Morrison,americana,romantic,0.60,100.0,0.72,0.58,0.48,Van Morrison at his most pastoral and tender — warm horn-drenched Americana celebrating pure love and nature.
+505,Harvest,Neil Young,americana,melancholic,0.52,96.0,0.48,0.55,0.68,Neil Young's country-folk meditation — acoustic warmth and Neil's weathered voice create a gentle but profound reflection.
+506,Like a Rolling Stone,Bob Dylan,americana,moody,0.75,150.0,0.45,0.62,0.28,Dylan's six-minute electric provocation — sneeringly asked questions about lost privilege that changed what pop music could be.
+507,Blowin' in the Wind,Bob Dylan,americana,peaceful,0.45,92.0,0.55,0.52,0.80,Dylan's civil rights folk classic — simple acoustic guitar and unanswerable moral questions that defined an entire movement.
+508,Mr. Tambourine Man,Bob Dylan,americana,peaceful,0.42,84.0,0.55,0.48,0.82,Dylan's psychedelic folk invitation — surreal lyric and acoustic picking create a timeless meditation on freedom and imagination.
+509,Big Rock Candy Mountain,Traditional,americana,happy,0.68,128.0,0.78,0.68,0.80,Hobo utopian folk song — cheerful wandering acoustic energy and whimsical imagery of a perfect idler's paradise.
+510,Carolina in My Mind,James Taylor,americana,peaceful,0.52,116.0,0.65,0.58,0.78,James Taylor's debut of homesickness — warm fingerpicked acoustic guitar and longing for home deliver gentle beautiful Americana.
+511,The Night They Drove Old Dixie Down,The Band,americana,melancholic,0.68,108.0,0.38,0.60,0.45,The Band's Civil War narration — Levon Helm's Southern accent and feel authenticate a portrait of defeat and historical loss.
+512,Up on Cripple Creek,The Band,americana,happy,0.80,122.0,0.75,0.74,0.40,The Band's loose-limbed country rock — Levon Helm's irresistible vocal and funky piano create pure feel-good Americana.
+513,Tennessee Whiskey,Chris Stapleton,americana,romantic,0.65,80.0,0.62,0.62,0.48,Chris Stapleton's voice is the whole story — his powerful soulful delivery transforms a country standard into pure emotional gold.
+514,Wagon Wheel,Old Crow Medicine Show,americana,happy,0.80,158.0,0.80,0.78,0.55,Old Crow's rambling acoustic Americana road trip — warm communal energy and an infectious chorus create an essential modern folk classic.
+515,Dead Flowers,Rolling Stones,americana,moody,0.65,130.0,0.42,0.62,0.48,The Stones' country-influenced drug farewell — Jagger's ironic drawl and Keith's loose country guitar make this a cult Americana gem.
+516,To Be Young (Is to Be Sad Is to Be High),Ryan Adams,americana,moody,0.60,110.0,0.42,0.58,0.55,Ryan Adams' barroom Americana intro — raw and unhurried with a beautiful resignation that sits at the heart of his best work.
+517,Southern Cross,Crosby Stills & Nash,americana,peaceful,0.58,108.0,0.62,0.60,0.58,CSNY's sailing meditation on loss and spiritual navigation — warm harmonies and lyrical wisdom make this deeply calming.
+518,Hallelujah,Jeff Buckley,americana,melancholic,0.40,68.0,0.30,0.42,0.65,Jeff Buckley's transformative reading of Cohen's hymn — his voice an instrument of extraordinary grace and vulnerability.
+519,The Weight,The Band,americana,peaceful,0.60,108.0,0.62,0.62,0.50,The Band's communal narrative — multiple voices sharing narrative burden create a warm textured Americana masterwork.
+520,Take It Easy,Eagles,americana,happy,0.74,132.0,0.74,0.70,0.45,The Eagles' debut — breezy country rock with California optimism and a gentle slide guitar charm that never fades.
+521,The Times They Are A-Changin',Bob Dylan,singer-songwriter,moody,0.45,108.0,0.42,0.50,0.85,Dylan's generational call to action — acoustic certainty and moral urgency in a song that transcends its historical moment.
+522,Both Sides Now,Joni Mitchell,singer-songwriter,peaceful,0.42,96.0,0.55,0.48,0.78,Joni Mitchell's youthful wisdom song — acoustic folk with a philosophical depth that only deepens with her later orchestral version.
+523,Fire and Rain,James Taylor,singer-songwriter,melancholic,0.42,80.0,0.38,0.50,0.82,James Taylor's grief-stricken acoustic folk — confessional healing and loss in the simplest most direct form possible.
+524,The Sound of Silence,Simon & Garfunkel,singer-songwriter,melancholic,0.38,76.0,0.38,0.45,0.80,Paul Simon's midnight vision of disconnection — haunting melody and unforgettable imagery create an enduring meditation on loneliness.
+525,Blackbird,Paul McCartney,singer-songwriter,peaceful,0.38,92.0,0.58,0.44,0.95,McCartney's solo acoustic allegory for civil rights — finger-picking perfection and a lyric of quiet but profound encouragement.
+526,Tangled Up in Blue,Bob Dylan,singer-songwriter,moody,0.60,118.0,0.52,0.60,0.65,Dylan's Blood on the Tracks centerpiece — shifting pronouns and non-linear storytelling create a romantic puzzle of extraordinary depth.
+527,Don't Think Twice It's Alright,Bob Dylan,singer-songwriter,moody,0.52,120.0,0.48,0.55,0.85,Dylan's bitter farewell — fast-picked fingerstyle and biting lyrics mask an aching sadness behind the dismissive tone.
+528,Big Yellow Taxi,Joni Mitchell,singer-songwriter,moody,0.68,130.0,0.60,0.65,0.75,Joni's environmental protest song — jaunty acoustic guitar making the bitter medicine go down as a deceptively catchy lament.
+529,Suzanne,Leonard Cohen,singer-songwriter,peaceful,0.32,70.0,0.52,0.40,0.85,Leonard Cohen's debut poetic masterpiece — classical guitar arpeggios and surreal waterfront imagery create an otherworldly atmosphere.
+530,Diamonds and Rust,Joan Baez,singer-songwriter,melancholic,0.45,100.0,0.42,0.50,0.78,Joan Baez's crystalline recollection of her relationship with Dylan — precise imagery and warm acoustic guitar create real nostalgia.
+531,The Circle Game,Joni Mitchell,singer-songwriter,peaceful,0.42,98.0,0.58,0.48,0.80,Joni's meditation on the cycle of seasons and childhood — gentle acoustic folk with a wisdom that improves with age.
+532,Turn Turn Turn,The Byrds,singer-songwriter,peaceful,0.60,110.0,0.65,0.62,0.65,Biblical text set to Pete Seeger's melody — jangly twelve-string guitar and a message of cyclical acceptance feel timeless.
+533,The Boxer,Simon & Garfunkel,singer-songwriter,melancholic,0.50,94.0,0.42,0.52,0.70,Paul Simon's autobiographical struggle — orchestral layers and the iconic lie-la-lie chorus create folk's most dramatic production.
+534,Cat's in the Cradle,Harry Chapin,singer-songwriter,melancholic,0.52,120.0,0.42,0.55,0.72,Harry Chapin's devastating father-son parable — folk narrative economy used to maximum devastating emotional effect.
+535,Only the Lonely,Roy Orbison,singer-songwriter,sad,0.45,80.0,0.32,0.48,0.50,Roy Orbison's operatic loneliness — dramatic falsetto and orchestral sweep make this a uniquely theatrical sad song.
+536,Hallelujah,Leonard Cohen,singer-songwriter,melancholic,0.38,66.0,0.38,0.42,0.78,Cohen's most enduring song — slow-building verses about love faith and loss with a chorus that feels like a genuine benediction.
+537,The River,Bruce Springsteen,singer-songwriter,melancholic,0.55,110.0,0.32,0.55,0.62,Springsteen's folk-rock loss narrative — harmonica and spare guitar frame a heartbreaking story of youth promise unfulfilled.
+538,Bette Davis Eyes,Kim Carnes,singer-songwriter,moody,0.72,122.0,0.55,0.70,0.22,Kim Carnes' raspy vocal over synthesizer production — dark glamour and cinematic imagery create a uniquely atmospheric portrait.
+539,Waterloo Sunset,The Kinks,singer-songwriter,peaceful,0.58,120.0,0.68,0.60,0.58,Ray Davies' quiet masterpiece of observation — watching two lovers from a distance with tender precision and beautiful restraint.
+540,Bridge Over Troubled Water,Simon & Garfunkel,singer-songwriter,peaceful,0.50,78.0,0.65,0.50,0.60,Art Garfunkel's supreme vocal moment — a song of unconditional support that moves to Gospel power and remains unsurpassed.
+541,Cross Road Blues,Robert Johnson,blues,moody,0.62,115.0,0.30,0.60,0.90,Robert Johnson's mythologized crossroads deal with the devil — raw delta blues that haunts every rock guitarist who followed him.
+542,The Thrill Is Gone,B.B. King,blues,melancholic,0.52,100.0,0.30,0.55,0.55,B.B. King's most famous recording — Lucille's weeping tone and King's vocal dignity create the definitive electric blues statement.
+543,Mannish Boy,Muddy Waters,blues,intense,0.80,120.0,0.55,0.72,0.40,Muddy Waters' masculine boast — electric Chicago blues with raw sexual confidence that became the blueprint for rock and roll.
+544,Hoochie Coochie Man,Muddy Waters,blues,moody,0.72,80.0,0.50,0.65,0.45,Willie Dixon's composition brought to life by Muddy — the stop-time intro and swagger define Chicago blues at its most powerful.
+545,Pride and Joy,Stevie Ray Vaughan,blues,energetic,0.85,125.0,0.68,0.75,0.35,SRV's Texas blues showcase — biting tone and impeccable feel over a driving shuffle create a joyful celebration of blues guitar.
+546,Texas Flood,Stevie Ray Vaughan,blues,melancholic,0.62,65.0,0.35,0.55,0.40,Stevie Ray's slow-burning blues masterpiece — expressive guitar tone and emotional depth make this one of the finest blues recordings.
+547,Bright Lights Big City,Jimmy Reed,blues,moody,0.60,114.0,0.48,0.65,0.55,Jimmy Reed's laid-back harmonica blues — shuffling rhythm and conversational vocal make this one of the most relaxed blues classics.
+548,I'd Rather Go Blind,Etta James,blues,sad,0.45,72.0,0.28,0.48,0.52,Etta James at her most raw and vulnerable — devastating vocal performance about not wanting to see a lover leave; genuinely overwhelming.
+549,Sweet Home Chicago,Robert Johnson,blues,happy,0.72,152.0,0.68,0.72,0.78,Robert Johnson's jubilant Chicago-bound blues — energetic and joyful; the foundational blues road song that everyone has covered.
+550,Killing Floor,Howlin' Wolf,blues,intense,0.80,138.0,0.48,0.68,0.45,Chester Burnett's supernatural intensity — raw Chicago electric blues with a primitive power and magnetic vocal authority.
+551,Born Under a Bad Sign,Albert King,blues,moody,0.68,88.0,0.32,0.58,0.48,Albert King's fatalistic masterwork — heavy string bending and a resigned lyric create one of the most covered blues songs ever.
+552,Stormy Monday,T-Bone Walker,blues,melancholic,0.45,72.0,0.30,0.50,0.50,T-Bone Walker's sophisticated jazz-blues — sophisticated chord voicings and elegant phrasing helped define West Coast blues vocabulary.
+553,Reconsider Baby,Lowell Fulson,blues,melancholic,0.52,85.0,0.35,0.55,0.52,Lowell Fulson's heartbreak plea — laid-back shuffle and weary vocal create a uniquely resigned sadness in this blues standard.
+554,Shake Rattle and Roll,Big Joe Turner,blues,energetic,0.82,138.0,0.72,0.78,0.45,Big Joe Turner's proto-rock boogie blues — pounding rhythm and Turner's booming voice created a template for rock and roll.
+555,Rock Me Baby,B.B. King,blues,moody,0.65,100.0,0.55,0.65,0.48,B.B. King's rolling groove and Lucille's sustain — the definitive slow blues shuffle with implied sexuality and complete command.
+556,Dust My Broom,Elmore James,blues,intense,0.78,152.0,0.50,0.70,0.48,Elmore James' electrifying slide guitar — fierce and raw; his signature opening riff is one of the most recognized in all blues.
+557,Help Me,Sonny Boy Williamson,blues,energetic,0.75,120.0,0.60,0.70,0.58,Sonny Boy's virtuosic harmonica playing over a driving shuffle — playful and technically astonishing from the master of the form.
+558,Boom Boom,John Lee Hooker,blues,energetic,0.78,100.0,0.65,0.75,0.58,John Lee Hooker's repetitive hypnotic boogie — stripped to its barest elements and absolutely irresistible in its raw simplicity.
+559,Bad to the Bone,George Thorogood,blues,energetic,0.82,125.0,0.58,0.72,0.38,George Thorogood's swagger-drenched slide blues — later adopted as a cultural shorthand for cool menace in film and TV.
+560,Come On (Part III),Jimi Hendrix,blues,intense,0.85,155.0,0.58,0.72,0.22,Hendrix's blues rock at its most raw — feedback-drenched and fiercely energetic; a reminder of where his roots truly lay.
+561,Symphony No. 9 in D Minor,Ludwig van Beethoven,orchestral,intense,0.78,140.0,0.55,0.42,0.15,Beethoven's final symphony introducing choral forces — the Ode to Joy finale represents humanity's noblest aspirational vision.
+562,The Four Seasons,Antonio Vivaldi,orchestral,energetic,0.80,136.0,0.72,0.52,0.35,Vivaldi's program music masterpiece — each concerto capturing a season's character through inventive violin writing and orchestration.
+563,Clair de Lune,Claude Debussy,orchestral,peaceful,0.20,58.0,0.70,0.28,0.95,Debussy's Impressionist piano poem orchestrated into pure shimmering atmosphere — meditative serene and timelessly beautiful.
+564,Bolero,Maurice Ravel,orchestral,intense,0.85,66.0,0.62,0.55,0.25,Ravel's single repeated melody building over seventeen minutes — hypnotic inevitable and musically one of the most daring experiments.
+565,Symphony No. 5 in C Minor,Ludwig van Beethoven,orchestral,intense,0.86,108.0,0.48,0.45,0.18,The most famous four notes in classical music — Beethoven's fate motif drives one of history's great musical narratives forward.
+566,Pictures at an Exhibition,Modest Mussorgsky,orchestral,energetic,0.72,112.0,0.55,0.45,0.25,Mussorgsky's piano suite orchestrated by Ravel — vivid musical paintings with dramatic contrasts and rich orchestral color.
+567,The Firebird Suite,Igor Stravinsky,orchestral,intense,0.78,132.0,0.45,0.45,0.20,Stravinsky's breakthrough ballet music — savage rhythmic innovation and lush orchestral color that scandalized and thrilled Paris.
+568,Appalachian Spring,Aaron Copland,orchestral,peaceful,0.45,72.0,0.68,0.40,0.40,Copland's American pastoral masterwork — open-range intervals and Shaker hymn variations create quintessential American optimism.
+569,Requiem in D Minor,Wolfgang Amadeus Mozart,orchestral,intense,0.68,88.0,0.30,0.38,0.22,Mozart's unfinished final work — solemn dramatic and mysterious in its incompletion; one of music's most profound valedictions.
+570,Danse Macabre,Camille Saint-Saëns,orchestral,moody,0.72,90.0,0.32,0.45,0.20,Saint-Saëns' Halloween classic — skeleton dance imagery realized through chattering xylophone and sinuous violin at midnight.
+571,Water Music,George Frideric Handel,orchestral,happy,0.68,120.0,0.75,0.55,0.35,Handel's royal entertainment music — elegant baroque melodies and varied movements create a celebratory stately listening experience.
+572,Carmina Burana,Carl Orff,orchestral,intense,0.88,92.0,0.55,0.55,0.18,Orff's O Fortuna — massive choir and percussion creating one of classical music's most overwhelmingly powerful dramatic statements.
+573,Peer Gynt Suite,Edvard Grieg,orchestral,energetic,0.70,132.0,0.60,0.48,0.30,Grieg's Norwegian program music — In the Hall of the Mountain King's creeping accelerando to explosion is a universally recognized thrill.
+574,Scheherazade,Nikolai Rimsky-Korsakov,orchestral,moody,0.65,116.0,0.52,0.42,0.28,Rimsky-Korsakov's Arabian Nights tonepoem — exotic orchestral color and storytelling solo violin create endlessly captivating music.
+575,Rhapsody in Blue,George Gershwin,orchestral,energetic,0.72,116.0,0.65,0.52,0.25,Gershwin's jazz-classical fusion — the clarinet glissando opening announces a uniquely American voice in the concert hall.
+576,The Planets,Gustav Holst,orchestral,intense,0.80,126.0,0.42,0.45,0.20,Holst's orchestral suite — Mars' relentless 5/4 assault through to Neptune's ethereal fade spans the emotional universe.
+577,1812 Overture,Pyotr Ilyich Tchaikovsky,orchestral,intense,0.85,88.0,0.55,0.48,0.18,Tchaikovsky's battle overture — artillery cannons and church bells in the finale create one of classical music's most dramatic moments.
+578,Gymnopédie No. 1,Erik Satie,orchestral,peaceful,0.18,60.0,0.62,0.30,0.92,Satie's gentle piano miniature — deliberately simple and quietly melancholy; the definition of understated elegant musical restraint.
+579,Fantasia on a Theme by Thomas Tallis,Ralph Vaughan Williams,orchestral,peaceful,0.38,60.0,0.45,0.35,0.40,Vaughan Williams' string meditation — deeply spiritual English sound world creating a profound sense of space and timeless beauty.
+580,Also Sprach Zarathustra,Richard Strauss,orchestral,intense,0.82,70.0,0.48,0.42,0.18,Strauss' tone poem made iconic by Kubrick — the sunrise fanfare opening builds from nothing to overwhelming symphonic power.
+581,La Traviata - Libiamo ne' lieti calici,Giuseppe Verdi,opera,happy,0.75,126.0,0.72,0.58,0.35,Verdi's drinking song — celebratory chorus and sparkling waltz rhythm make this opera's most universally accessible anthem.
+582,Nessun Dorma,Giacomo Puccini,opera,intense,0.78,68.0,0.60,0.42,0.25,Pavarotti's signature aria from Turandot — climactic high B and the rising orchestral swell create opera's most recognizable moment.
+583,Casta Diva,Vincenzo Bellini,opera,peaceful,0.45,68.0,0.55,0.38,0.40,Norma's moonlit prayer — Bellini's long melodic line and floating legato create one of opera's most ethereally beautiful arias.
+584,La Bohème - Che gelida manina,Giacomo Puccini,opera,romantic,0.60,70.0,0.62,0.42,0.35,Rodolfo introduces himself to Mimi — intimate and tender; Puccini's melodic gift at its most charming and heartwarming.
+585,Der Erlkönig,Franz Schubert,opera,intense,0.80,160.0,0.22,0.38,0.30,Schubert's terrifying song-drama — piano's galloping triplets and the father's desperate ride as the Erlking claims his child.
+586,Dies Irae from Requiem,Giuseppe Verdi,opera,intense,0.88,88.0,0.18,0.38,0.15,Verdi's apocalyptic day of wrath — thundering chorus and orchestral fury create a overwhelming vision of divine judgment.
+587,Un bel dì vedremo,Giacomo Puccini,opera,melancholic,0.55,72.0,0.38,0.40,0.38,Butterfly's deluded hope — Puccini uses the voice to build unbearable dramatic irony as we see what Cio-Cio-San cannot.
+588,Der Hölle Rache,Wolfgang Amadeus Mozart,opera,intense,0.82,198.0,0.35,0.45,0.25,The Queen of the Night's vengeance aria — stratospheric coloratura soprano with fiendishly difficult pyrotechnics; opera at its most thrilling.
+589,Va pensiero,Giuseppe Verdi,opera,melancholic,0.52,88.0,0.45,0.42,0.30,Verdi's Hebrew slaves' chorus from Nabucco — longing for homeland created a national hymn; dignified beautiful and deeply moving.
+590,La donna è mobile,Giuseppe Verdi,opera,happy,0.78,138.0,0.72,0.62,0.30,Rigoletto's cynical Duke sings of women's fickleness — catchy waltz melody masking moral bankruptcy; irresistibly memorable.
+591,Largo al factotum,Gioachino Rossini,opera,energetic,0.85,182.0,0.78,0.65,0.25,Figaro's self-advertisement — brilliant patter song requiring perfect diction and vocal agility from the baritone; a gleeful tour de force.
+592,Summertime,George Gershwin,opera,peaceful,0.35,65.0,0.52,0.42,0.45,Porgy and Bess' famous lullaby — bluesy jazz harmonies and a melody of perfect simplicity; endlessly covered and eternally moving.
+593,Dido's Lament,Henry Purcell,opera,sad,0.25,52.0,0.20,0.32,0.45,Purcell's Baroque farewell — descending bass and heartbreaking vocal line create one of Western music's most profound expressions of grief.
+594,The Marriage of Figaro Overture,Wolfgang Amadeus Mozart,opera,energetic,0.82,168.0,0.72,0.62,0.22,Mozart's perpetual motion overture — breathless forward momentum and wit set up the comedy below; perfection in four minutes.
+595,Salome - Final Scene,Richard Strauss,opera,intense,0.78,112.0,0.22,0.38,0.20,Strauss' scandalous opera climax — Salome's love declaration to the severed head of John the Baptist; operatic depravity at its finest.
+596,Ride of the Valkyries,Richard Wagner,opera,intense,0.90,158.0,0.50,0.55,0.18,Wagner's leitmotif-laden orchestral war cry — the most famous music from the Ring Cycle and cinema's most-borrowed heroic theme.
+597,Tutte le feste al tempio,Giuseppe Verdi,opera,melancholic,0.48,72.0,0.35,0.40,0.35,Gilda's tearful confession from Rigoletto — Verdi's sensitivity to the soprano voice creates genuine pathos and dramatic sympathy.
+598,O sole mio,Traditional/Eduardo di Capua,opera,happy,0.72,80.0,0.78,0.55,0.42,The most famous Neapolitan song — sun-drenched melody and soaring tenor line celebrating the warmth of the Italian sun universally.
+599,Habanera,Georges Bizet,opera,moody,0.68,78.0,0.52,0.62,0.30,Carmen's seductive self-introduction — Bizet's Spanish-flavored rhythm and the mezzo's knowing delivery are opera's defining femme fatale moment.
+600,O mio babbino caro,Giacomo Puccini,opera,romantic,0.50,66.0,0.65,0.42,0.40,Lauretta's pleading aria from Gianni Schicchi — Puccini's most loved short aria; pure simple melody expressing love with total conviction.
+601,Oh Happy Day,Edwin Hawkins Singers,gospel,happy,0.82,100.0,0.88,0.78,0.35,Edwin Hawkins' jubilant gospel crossover — exuberant choir and irresistible joy make this the most famous gospel song in pop culture.
+602,Amazing Grace,Traditional,gospel,peaceful,0.38,86.0,0.65,0.45,0.72,The most beloved Christian hymn — simple enough for a child profound enough for a life review; hymn singing at its most powerful.
+603,Precious Lord Take My Hand,Thomas A. Dorsey,gospel,peaceful,0.35,72.0,0.58,0.40,0.68,Dorsey's grief-stricken hymn written after his wife's death — raw emotional need expressed through the simplest most direct prayer.
+604,Take My Hand Precious Lord,Mahalia Jackson,gospel,peaceful,0.38,68.0,0.60,0.42,0.65,Mahalia Jackson's supreme interpretation — her powerful contralto transforms Dorsey's hymn into one of music's most moving performances.
+605,How Great Thou Art,Stuart K. Hine,gospel,peaceful,0.50,88.0,0.70,0.48,0.62,Classical hymn of natural wonder — the ascending melody and nature imagery create genuine reverence and awe for creation.
+606,This Little Light of Mine,Traditional,gospel,happy,0.72,120.0,0.82,0.72,0.60,Children's gospel turned civil rights anthem — joyful defiant and enduring as a symbol of individual dignity and collective courage.
+607,I'll Fly Away,Albert E. Brumley,gospel,happy,0.78,155.0,0.80,0.78,0.65,One of gospel's most joyful songs about heaven — fast bluegrass tempo and an irresistible melody make this eternally beloved.
+608,Stand By Me,Ben E. King,gospel,peaceful,0.55,120.0,0.70,0.58,0.45,Built on a gospel foundation — warm bass vocal and timeless lyric about friendship create one of pop music's most enduring songs.
+609,People Get Ready,Curtis Mayfield,gospel,peaceful,0.52,85.0,0.65,0.55,0.58,Curtis Mayfield's soul-gospel masterpiece — warm electric guitar and a message of equality and transcendence delivered with rare grace.
+610,He's Got the Whole World in His Hands,Traditional,gospel,happy,0.65,96.0,0.80,0.65,0.70,Simple universal gospel message — the melody's wholeness and the lyric's comforting inclusivity make this one of the great hymns.
+611,Were You There,Traditional,gospel,sad,0.28,58.0,0.32,0.38,0.82,African-American spiritual asking the most direct question about the Crucifixion — austere beautiful and quietly devastating.
+612,Lift Every Voice and Sing,James Weldon Johnson,gospel,energetic,0.70,88.0,0.68,0.62,0.55,The Black National Anthem — solemn and uplifting; combining sorrow and triumph into a statement of dignity and resilience.
+613,Down to the River to Pray,Alison Krauss,gospel,peaceful,0.30,68.0,0.58,0.40,0.80,Alison Krauss' crystalline a cappella gospel — sparse and deeply spiritual; a meditation on baptism and renewal of singular beauty.
+614,Lean on Me,Bill Withers,gospel,peaceful,0.62,76.0,0.78,0.60,0.45,Bill Withers' gospel-infused soul anthem — simple piano and a message of unconditional support that transcends all time and context.
+615,Shout,The Isley Brothers,gospel,energetic,0.88,116.0,0.78,0.82,0.28,The Isley Brothers' gospel-rock bridge — raw call-and-response energy starting quiet and building to ecstatic communal release.
+616,Peace in the Valley,Thomas A. Dorsey,gospel,peaceful,0.38,72.0,0.62,0.45,0.70,Dorsey's vision of heaven — Elvis popularized this hymn of longing for rest and peace after life's suffering and toil.
+617,Spirit in the Sky,Norman Greenbaum,gospel,happy,0.80,120.0,0.72,0.72,0.28,Norman Greenbaum's fuzz-guitar gospel rock — joyfully naive and irresistibly catchy; an unlikely pop hit about divine friendship.
+618,Joy to the World,Traditional,gospel,happy,0.75,132.0,0.82,0.68,0.60,The most sung Christmas hymn — Handel's melodic invention repurposed for joy unconfined; triumphant and celebratory across traditions.
+619,Blessed Assurance,Fanny Crosby,gospel,peaceful,0.42,88.0,0.68,0.50,0.72,Fanny Crosby's most beloved hymn — confident faith expressed through a warm flowing waltz melody of genuine musical beauty.
+620,Every Praise,Hezekiah Walker,gospel,energetic,0.82,108.0,0.80,0.76,0.28,Hezekiah Walker's minimalist praise song with maximum congregational impact — simple repetitive and building into powerful worship.
+621,No Woman No Cry,Bob Marley,reggae,peaceful,0.58,75.0,0.60,0.68,0.48,Bob Marley's tender Trenchtown remembrance — gentle acoustic guitar and the bassline's warmth create a profound communal comfort.
+622,Redemption Song,Bob Marley,reggae,peaceful,0.38,78.0,0.60,0.52,0.88,Marley's acoustic final statement — solo guitar and a liberation lyric drawn from Marcus Garvey create enduring political poetry.
+623,One Love,Bob Marley,reggae,happy,0.70,78.0,0.82,0.72,0.48,Bob Marley's most universal anthem — gentle offbeat rhythm and an invitation to shared humanity that transcends every barrier.
+624,Three Little Birds,Bob Marley,reggae,peaceful,0.55,72.0,0.82,0.65,0.55,Marley's famous reassurance — effortlessly laid-back and genuinely comforting; the ultimate chill-out message in song form.
+625,Rivers of Babylon,Melodians,reggae,melancholic,0.52,82.0,0.50,0.62,0.55,Rastafarian psalm set to reggae rhythm — Babylonian captivity as a metaphor for Jamaican people; moving and dignified.
+626,The Harder They Come,Jimmy Cliff,reggae,energetic,0.80,98.0,0.68,0.72,0.38,Jimmy Cliff's outlaw anthem — driving reggae with a fighting spirit that made this soundtrack title track an international statement.
+627,Many Rivers to Cross,Jimmy Cliff,reggae,melancholic,0.48,74.0,0.38,0.50,0.52,Jimmy Cliff's most vulnerable performance — sparse and aching with a vocal quality that reaches deep into genuine emotional pain.
+628,54-46 Was My Number,Toots and the Maytals,reggae,energetic,0.82,108.0,0.70,0.76,0.35,Toots Hibbert's prison number song — raw soulful and driving; authentic testimony turned into irresistible ska-reggae momentum.
+629,Pressure Drop,Toots and the Maytals,reggae,energetic,0.82,112.0,0.70,0.76,0.35,Toots and the Maytals' most loved song — a divine warning delivered with irresistible ska-funk energy and Toots' rough-edged soul.
+630,Young Gifted and Black,Bob and Marcia,reggae,happy,0.72,95.0,0.78,0.72,0.45,Reggae cover of Nina Simone's anthem — gentle rhythm and joyful affirmation create a Caribbean version of the black empowerment classic.
+631,Israelites,Desmond Dekker,reggae,melancholic,0.62,100.0,0.50,0.65,0.42,Desmond Dekker's Jamaican crossover — wiry guitar and a weary worker's lament that connected audiences far beyond Jamaica.
+632,Electric Avenue,Eddy Grant,reggae,energetic,0.84,128.0,0.68,0.80,0.20,Eddy Grant's electro-reggae fusion about the Brixton riots — pulsing synth bass and a socially conscious lyric with massive pop reach.
+633,Pass the Dutchie,Musical Youth,reggae,happy,0.80,102.0,0.78,0.80,0.35,Musical Youth's youthful reggae pop — energetic call-and-response and a brilliantly catchy melody made this a global pop hit.
+634,Tainted Love (Reggae Version),Soft Cell,reggae,moody,0.65,100.0,0.40,0.68,0.38,Reggae's ability to transform pop classics — laid-back rhythm recontextualizes the emotion into something more reflective.
+635,Satta Massagana,The Abyssinians,reggae,peaceful,0.40,70.0,0.52,0.50,0.62,The Abyssinians' most spiritual roots reggae — a cappella harmonies introducing an otherworldly chant about Rastafarian faith.
+636,Uptown Top Ranking,Althea & Donna,reggae,happy,0.75,102.0,0.80,0.75,0.42,Althea & Donna's girl-power reggae chat — youthful confidence and a breezy chat style make this an enduringly charming track.
+637,Ring My Bell,Anita Ward,reggae,happy,0.80,112.0,0.80,0.80,0.30,Anita Ward's disco-reggae crossover — infectious hook and playful double meaning make this a fun upbeat guilty pleasure.
+638,Twist and Shout,The Beatles,reggae,energetic,0.84,122.0,0.76,0.80,0.30,The Beatles' raw ska-influenced cover — Lennon's shredded vocal and driving energy are simply one of pop's most thrilling performances.
+639,Johnny Too Bad,The Slickers,reggae,moody,0.70,105.0,0.42,0.65,0.48,Rude boy outlaw anthem — walking rhythmic guitar and a cool threatening narrative create classic rocksteady atmosphere.
+640,Harder Come,Burning Spear,reggae,moody,0.62,85.0,0.42,0.60,0.48,Burning Spear's Rastafarian roots — deep drum bass and his distinctive chanting style create an immersive spiritual experience.
+641,La Bamba,Los Lobos,latin,energetic,0.88,148.0,0.85,0.88,0.35,Los Lobos' electrifying film version — Ritchie Valens' folk song becomes a joyful guitar-driven Latin rock celebration.
+642,Oye Como Va,Tito Puente,latin,energetic,0.86,100.0,0.80,0.88,0.20,Tito Puente's timba classic made world famous by Santana — irresistible organ and percussion groove from the King of Latin jazz.
+643,Quizás Quizás Quizás,Nat King Cole,latin,romantic,0.55,88.0,0.65,0.62,0.40,Nat King Cole's suave cha-cha uncertainty — smooth vocal and Latin rhythm create a timeless romantic conversation about maybe.
+644,Guantanamera,Celia Cruz,latin,happy,0.72,98.0,0.76,0.72,0.38,The Cuban national poem set to melody — Celia Cruz's version celebrates Martí's words with infectious warmth and national pride.
+645,María,Marc Anthony,latin,romantic,0.80,105.0,0.72,0.78,0.22,Marc Anthony's salsa declaration — powerful tenor and sizzling rhythm section create one of Latin pop's most romantic tracks.
+646,Gasolina,Daddy Yankee,latin,energetic,0.92,100.0,0.75,0.90,0.08,Daddy Yankee's reggaeton breakthrough — propulsive dembow rhythm and infectious hook launched reggaeton into global consciousness.
+647,Livin' la Vida Loca,Ricky Martin,latin,energetic,0.90,178.0,0.72,0.88,0.08,Ricky Martin's Latin pop explosion — high energy guitars brass and a hypnotic siren lyric made this a genuine global cultural moment.
+648,Despacito,Luis Fonsi ft. Daddy Yankee,latin,romantic,0.80,89.0,0.75,0.85,0.18,The most-streamed song of its era — sensual reggaeton rhythm and Puerto Rican charm created an unstoppable global phenomenon.
+649,Bamboleo,Gipsy Kings,latin,energetic,0.88,148.0,0.78,0.86,0.30,Gipsy Kings' flamenco-pop fusion — fast Rumba Catalana guitar and passionate group vocal create irresistible Mediterranean energy.
+650,Que Sera Sera,Doris Day,latin,peaceful,0.52,110.0,0.72,0.58,0.55,Doris Day's philosophical waltz — gentle acceptance of life's uncertainty delivered with warm optimism and quiet grace.
+651,Chan Chan,Buena Vista Social Club,latin,peaceful,0.45,80.0,0.55,0.55,0.58,Ibrahim Ferrer's opening statement — gentle son cubano guitar and wistful vocal create the Buena Vista's most iconic moment.
+652,Bésame Mucho,Consuelo Velázquez,latin,romantic,0.48,95.0,0.62,0.52,0.55,The most recorded Mexican song — languid bolero rhythm and an urgent romantic plea wrapped in a melody of extraordinary beauty.
+653,Cucurrucucú Paloma,Traditional,latin,melancholic,0.35,72.0,0.38,0.40,0.68,Mexican lament about a dove crying for a dead lover — spare and haunting; Caetano Veloso's version brought it global tears.
+654,El Condor Pasa,Traditional,latin,melancholic,0.40,76.0,0.48,0.45,0.72,Andean melody popularized by Simon & Garfunkel — pan flute and acoustic guitar carry a longing for freedom and movement.
+655,Quiero Más,Shakira,latin,energetic,0.87,96.0,0.75,0.86,0.12,Shakira's Colombian hip-shaking energy — infectious Latin pop with her unique voice and irresistible movement-inducing groove.
+656,Hips Don't Lie,Shakira ft. Wyclef Jean,latin,energetic,0.88,100.0,0.78,0.88,0.12,Shakira's crossover peak — merengue-influenced pop with her unmistakable vocal and an irresistible invitation to dance.
+657,La Vida Es Un Carnaval,Celia Cruz,latin,happy,0.82,102.0,0.84,0.82,0.18,Celia Cruz's joyful philosophy — life as carnival celebrated with tropical rhythm salsa brass and her inimitable Azúcar energy.
+658,Smooth,Santana ft. Rob Thomas,latin,energetic,0.84,114.0,0.72,0.82,0.18,Santana's Latin rock comeback — slinky groove and Carlos's expressive guitar delivered Rob Thomas' lyric to massive global success.
+659,Malagueña Salerosa,Traditional,latin,romantic,0.62,120.0,0.68,0.62,0.48,Traditional Mexican mariachi piece celebrating a Málaga woman's beauty — vivid romantic and a showcase for vocal and guitaristic art.
+660,Besame Mucho (Jazz Version),Charlie Parker,latin,romantic,0.48,110.0,0.55,0.50,0.40,Charlie Parker's bebop-Latin hybrid — blistering alto saxophone recontextualizing the Mexican bolero with jazz harmony and energy.
+661,Garota de Ipanema,João Gilberto & Stan Getz,bossa nova,romantic,0.45,130.0,0.72,0.58,0.65,The most famous bossa nova song ever — cool samba rhythm nylon guitar and the longing glance at the girl going by.
+662,Desafinado,João Gilberto,bossa nova,romantic,0.42,120.0,0.65,0.55,0.72,João Gilberto's gentle out-of-tune love song — the subtle rhythmic displacement and tender intimacy define bossa nova's aesthetic.
+663,Wave,Antonio Carlos Jobim,bossa nova,relaxed,0.40,122.0,0.68,0.55,0.68,Jobim's most elegant melody — warm major-seventh harmonies and a sense of gentle ocean motion create perfect relaxed sophistication.
+664,Corcovado,Antonio Carlos Jobim,bossa nova,romantic,0.38,115.0,0.65,0.52,0.72,Jobim's quiet bossa nova hymn to Rio — intimate guitar and whispering vocals evoke the city's beauty from the Christ statue above.
+665,Chega de Saudade,João Gilberto,bossa nova,melancholic,0.45,120.0,0.52,0.58,0.70,The founding document of bossa nova — Gilberto's percussive guitar technique and Jobim's harmonies invented an entire genre in 1958.
+666,Eu Sei Que Vou Te Amar,Vinícius de Moraes & Tom Jobim,bossa nova,romantic,0.35,88.0,0.60,0.48,0.75,Bossa nova bolero of absolute devotion — slow unfolding harmonies and an intimate duo performance of extraordinary warmth.
+667,Insensatez,Antonio Carlos Jobim,bossa nova,melancholic,0.38,110.0,0.45,0.52,0.72,Jobim and Vinicius's reflection on emotional foolishness — gentle and harmonic complexity create a profoundly sophisticated sadness.
+668,O Pato,Jayme Silva & Neuza Teixeira,bossa nova,happy,0.60,145.0,0.80,0.70,0.65,Playful samba-bossa hybrid about a vain duck — fast and swinging with a joyful spirit that captures Carnival's lighter side.
+669,Samba de Verão,Marcos Valle,bossa nova,happy,0.62,128.0,0.78,0.68,0.60,Marcos Valle's sunny samba-pop — buoyant summer energy and hooky melody capture Brazil's playful beach culture at its finest.
+670,Mas Que Nada,Jorge Ben Jor,bossa nova,energetic,0.78,148.0,0.82,0.80,0.45,Jorge Ben's samba-jazz declaration — the most internationally recognizable Brazilian song after the Girl from Ipanema; joyfully irresistible.
+671,Águas de Março,Elis Regina & Tom Jobim,bossa nova,peaceful,0.45,100.0,0.65,0.55,0.62,Jobim's end-of-summer list song — poetic images tumbling together like leaves in flood create a uniquely Brazilian lyrical beauty.
+672,Vivo Sonhando,Tom Jobim,bossa nova,romantic,0.40,118.0,0.65,0.55,0.70,Jobim's dreaming love song — bittersweet harmony and gentle bossa beat create a longing romantic reverie of great delicacy.
+673,O Barquinho,Roberto Menescal,bossa nova,peaceful,0.42,115.0,0.68,0.55,0.70,The little boat song — gentle bossa rhythm and an afternoon-on-the-water imagery create a perfect Brazilian moment of leisure.
+674,Photograph,Astrud Gilberto,bossa nova,melancholic,0.38,112.0,0.48,0.52,0.72,Astrud Gilberto's wispy vocal nostalgia — her signature breathy detachment making melancholy feel effortlessly stylish and worldly.
+675,Só Tinha de Ser com Você,Tom Jobim & Astrud Gilberto,bossa nova,romantic,0.40,118.0,0.65,0.52,0.72,Jobim and Astrud's gentle duet — warm harmonics and an intimate vocal exchange create a sophisticated romantic miniature.
+676,Triste,Tom Jobim,bossa nova,melancholic,0.35,108.0,0.42,0.50,0.75,Jobim's sad song — the title says it all; quiet harmonics and a melody of genuine wistfulness express heartbreak with total elegance.
+677,Felicidade,Tom Jobim,bossa nova,melancholic,0.40,110.0,0.45,0.52,0.70,Jobim's philosophical bossa — happiness exists only before joy arrives; bittersweet harmony elegantly illustrates the lyric's paradox.
+678,Menina Flor,Baden Powell,bossa nova,happy,0.62,132.0,0.75,0.68,0.62,Baden Powell's guitar artistry at its most playful — fast intricate and joyfully virtuosic in classic bossa nova instrumental form.
+679,O Grande Amor,Tom Jobim,bossa nova,romantic,0.38,105.0,0.60,0.50,0.72,Jobim's most tender love declaration — warm acoustic guitar and gentle harmonics create a genuinely moving statement of devotion.
+680,Só Danço Samba,Tom Jobim & João Gilberto,bossa nova,happy,0.62,140.0,0.78,0.70,0.62,Jazz Samba energy — upbeat swinging samba-jazz with Gilberto's cool guitar and Jobim's bright melody create pure Brazilian joy.
+681,Recuerdos de la Alhambra,Francisco Tárrega,flamenco,peaceful,0.38,68.0,0.52,0.38,0.95,Tárrega's tremolo study made famous — right-hand tremolo creates a sustained melody over rolling arpeggios of extraordinary beauty.
+682,Asturias (Leyenda),Isaac Albéniz,flamenco,intense,0.72,96.0,0.38,0.48,0.88,Albéniz's piano piece transcribed for guitar — dramatic alternating bass and thundering Moorish-influenced melody of great power.
+683,Entre Dos Aguas,Paco de Lucía,flamenco,energetic,0.82,148.0,0.58,0.70,0.85,Paco de Lucía's rumba flamenca breakthrough — fast intricate and joyfully accessible; the track that brought flamenco to the world.
+684,Concierto de Aranjuez,Joaquín Rodrigo,flamenco,melancholic,0.45,80.0,0.45,0.42,0.55,Rodrigo's concerto slow movement — Miles Davis' Sketches of Spain helped spread this achingly beautiful Andalusian-flavored Adagio.
+685,Phrygian Gates,John Adams,flamenco,intense,0.65,100.0,0.38,0.48,0.68,Adams' minimalist piano exploring Phrygian mode — relentless rippling arpeggios with deep connections to Spanish modal harmony.
+686,Farruca,Paco de Lucía,flamenco,moody,0.65,80.0,0.32,0.52,0.90,De Lucía's flamenco seriousness — the farruca palos's stern gravity expressed through precise controlled guitar playing of intensity.
+687,Lágrima,Francisco Tárrega,flamenco,melancholic,0.30,55.0,0.38,0.35,0.95,Tárrega's most intimate piece — teardrop-short and achingly personal; perfect guitar delicacy in less than two minutes.
+688,Romance (Romanza),Traditional,flamenco,romantic,0.35,65.0,0.58,0.42,0.95,The most learned classical guitar piece in the world — simple yet perfectly expressive; a romantic melody of universal appeal.
+689,La Cumparsita,Gerardo Matos Rodríguez,flamenco,moody,0.58,102.0,0.42,0.58,0.70,The most famous tango melody filtered through flamenco sensibility — dramatic chromatic descent and theatrical passion.
+690,Zapateado,Pablo de Sarasate,flamenco,energetic,0.85,180.0,0.55,0.62,0.75,Sarasate's violin showcase mimicking the heel-stomping zapateado dance — technically astonishing and dramatically exciting.
+691,Soleá por Bulerías,Camarón de la Isla,flamenco,intense,0.78,112.0,0.32,0.55,0.80,Camarón's legendary cante — raw emotional delivery and perfect rhythmic mastery define the greatest flamenco vocalist of his era.
+692,Bulería,Paco de Lucía,flamenco,intense,0.88,200.0,0.48,0.70,0.85,Paco de Lucía at full speed in the bulería palos — breathtaking technical command and rhythmic ferocity from the flamenco master.
+693,Malagueña,Ernesto Lecuona,flamenco,intense,0.72,120.0,0.42,0.52,0.75,Lecuona's Cuban-Spanish fusion inspired by Málaga — dramatic piano arpeggios and passionate melody in classical flamenco style.
+694,Sevilla from Suite Española,Isaac Albéniz,flamenco,energetic,0.78,148.0,0.60,0.65,0.80,Albéniz's evocation of the sevillanas dance — bright intricate and full of Andalusian spirit perfectly captured for piano.
+695,Improviso en el Guadalquivir,Paco de Lucía,flamenco,melancholic,0.52,80.0,0.38,0.50,0.88,Paco reflecting on the Guadalquivir river — lyrical improvisational playing with deep emotional content and perfect tone.
+696,Alma de Dios,José Serrano,flamenco,happy,0.72,130.0,0.72,0.68,0.65,Serrano's festive zarzuela piece drawing on flamenco — bright Andalusian color and theatrical energy in a celebratory mood.
+697,Sonata in E Major,Domenico Scarlatti,flamenco,energetic,0.68,145.0,0.70,0.62,0.80,Scarlatti's flamenco-influenced baroque sonata — rapid hand crossings and Spanish modal color pre-date formal flamenco's development.
+698,Zorongo Gitano,Manuel de Falla,flamenco,melancholic,0.45,82.0,0.38,0.48,0.82,De Falla's flamenco art song — deceptively simple melody with deep Gypsy feeling and a beautifully understated guitar accompaniment.
+699,El Vito,Traditional,flamenco,energetic,0.80,165.0,0.68,0.72,0.80,Fast traditional Andalusian dance song — rapid-fire text and propulsive rhythm create infectious exuberant southern Spanish energy.
+700,Guitarra de Falla,Paco de Lucía,flamenco,moody,0.60,90.0,0.38,0.52,0.88,Paco's tribute to de Falla — refined harmonic language and thoughtful pacing show the intellectual depth beneath flamenco's fire.
+701,Guantanamera,Compay Segundo,afro-cuban,peaceful,0.50,95.0,0.68,0.62,0.55,Compay Segundo's dignified son cubano — warm voice and understated tres guitar embody a lifetime of Cuban musical tradition.
+702,Chan Chan,Compay Segundo,afro-cuban,peaceful,0.45,78.0,0.55,0.55,0.60,The Buena Vista Social Club's opening statement — gentle son montuno guitar and aged vocal create a profound sense of memory and place.
+703,El Cuarto de Tula,Buena Vista Social Club,afro-cuban,energetic,0.82,108.0,0.72,0.80,0.30,BVSC's most raucous track — trumpet and percussion drive a fire-starting narrative with joyful explosive Cuban energy.
+704,Candela,Buena Vista Social Club,afro-cuban,energetic,0.84,110.0,0.76,0.82,0.28,Ibrahím Ferrer's exuberant fire performance — call-and-response and hot percussion ignite one of the ensemble's most exciting tracks.
+705,Oye Como Va,Carlos Santana,afro-cuban,energetic,0.84,100.0,0.78,0.86,0.18,Santana's version of Tito Puente's classic — electric guitar over Latin percussion bridges Afro-Cuban jazz and rock perfectly.
+706,Guajira Guantanamera,Celia Cruz,afro-cuban,happy,0.78,100.0,0.78,0.80,0.30,Celia Cruz's tropical energy — her powerful voice and the guajira rhythm celebrate Cuban folk poetry with radiant authenticity.
+707,A Salve Regina,Celia Cruz,afro-cuban,happy,0.80,105.0,0.80,0.82,0.25,Celia Cruz's salsa joy — pulsing piano and congas with her inimitable call to the crowd create explosive floor-filling energy.
+708,Quimbara,Celia Cruz,afro-cuban,energetic,0.86,110.0,0.78,0.84,0.20,Celia Cruz's Yoruba-influenced salsa — sacred African religious elements merged with Cuban dance music in a powerful synthesis.
+709,Mambo No. 5,Pérez Prado,afro-cuban,energetic,0.88,184.0,0.80,0.86,0.18,Pérez Prado's big band mambo — explosive brass stabs and relentless percussion created a 1940s Latin dance phenomenon.
+710,Ran Kan Kan,Tito Puente,afro-cuban,energetic,0.88,195.0,0.72,0.84,0.18,Tito Puente's percussive showcase — rapid timbales and big band brass create an Afro-Cuban Latin jazz powerhouse.
+711,Celia y Tito,Celia Cruz & Tito Puente,afro-cuban,energetic,0.86,112.0,0.78,0.84,0.20,The queen and king of Latin music together — their combined energy over classic son montuno creates a joyful collaborative landmark.
+712,Tremendo Cumban,Benny Moré,afro-cuban,happy,0.82,110.0,0.80,0.82,0.28,Benny Moré's charismatic rumba — the voice of Cuba at its most playful and charismatic over swinging big band Afro-Cuban jazz.
+713,El Manisero,Trio Matamoros,afro-cuban,happy,0.72,105.0,0.80,0.74,0.45,The Peanut Vendor — the song that introduced Afro-Cuban music to the world in 1930; simple joyful and historically enormous.
+714,Cachita,Traditional,afro-cuban,happy,0.78,115.0,0.80,0.80,0.35,Classic rumba song — festive percussion and joyful vocal tradition from the Afro-Cuban rumba brava secular celebration.
+715,Drume Negrita,Gonzalo Roig,afro-cuban,peaceful,0.35,65.0,0.60,0.48,0.58,Tender Afro-Cuban lullaby — gentle habanera rhythm and a warm minor melody create one of Cuba's most beloved cradle songs.
+716,Bilongo,Guillermo Rodríguez Fiffe,afro-cuban,moody,0.65,95.0,0.45,0.65,0.42,Afro-Cuban sorcery song — mysterious atmosphere and repeated chant create an unusual song about supernatural obsession.
+717,Suavecito,Mongo Santamaría,afro-cuban,chill,0.58,88.0,0.65,0.68,0.40,Mongo Santamaría's Latin jazz — laid-back percussive groove and warm melody create smooth Afro-Cuban cool sophistication.
+718,Tanga,Mario Bauzá,afro-cuban,intense,0.85,195.0,0.55,0.78,0.18,Mario Bauzá's founding document of Cubop — fusing jazz harmony with Afro-Cuban rhythm to birth an entirely new musical form.
+719,Manteca,Dizzy Gillespie & Chano Pozo,afro-cuban,energetic,0.86,196.0,0.65,0.82,0.18,Dizzy and Pozo's Afro-Cuban jazz landmark — ferocious percussion and bebop horns in a fusion that altered jazz's direction.
+720,Sofrito,Mongo Santamaría,afro-cuban,energetic,0.82,108.0,0.78,0.82,0.22,Mongo Santamaría's dance floor staple — the famous percussion groove and horn stabs create an irresistible Latin funk foundation.
+721,Mas Que Nada,Sérgio Mendes,samba,happy,0.80,148.0,0.82,0.82,0.40,Sérgio Mendes' bossa-samba fusion with female vocal harmonies — one of the most globally recognized Brazilian songs ever recorded.
+722,Aquarela do Brasil,Ary Barroso,samba,happy,0.75,110.0,0.78,0.72,0.45,The first samba-exaltação — Barroso's celebration of Brazil filtered through Walt Disney's Saludos Amigos to the entire world.
+723,Upa Neguinho,Edu Lobo,samba,energetic,0.82,152.0,0.70,0.78,0.38,Powerful samba featuring driving rhythm and passionate protest themes — Brazilian musical nationalism at its most vibrant.
+724,Garota de Ipanema,Astrud Gilberto,samba,peaceful,0.45,128.0,0.70,0.62,0.60,The bossa-samba foundation of the most famous Brazilian song — swaying samba rhythm and Astrud's breathy vocal create perfection.
+725,Tempos Modernos,Lulu Santos,samba,energetic,0.82,140.0,0.72,0.80,0.28,Lulu Santos' rock-samba fusion — Brazilian MTV pop era classic with bouncy production and the electric energy of young Brazil.
+726,Pra Machucar Meu Coração,Ary Barroso,samba,melancholic,0.48,82.0,0.38,0.55,0.60,Barroso's slow-samba heartbreak — plaintive vocal and languorous rhythm create a Brazilian romantic sadness of great refinement.
+727,Saudade de Baía,Dorival Caymmi,samba,melancholic,0.42,85.0,0.45,0.52,0.68,Caymmi's gentle longing for Bahia — acoustic samba with fishing village imagery and the warm resigned sadness of saudade itself.
+728,Carinhoso,Pixinguinha,samba,romantic,0.45,100.0,0.65,0.55,0.72,Pixinguinha's choro-samba love song — the flute and clarinet interplay over a romantic melody create a warmly nostalgic Brazilian classic.
+729,Que Saudade,Cartola,samba,melancholic,0.40,90.0,0.45,0.52,0.70,Cartola's masterpiece of longing — Mangueira's greatest composer expressing the quintessential Brazilian emotion through perfect samba.
+730,O Samba da Minha Terra,Dorival Caymmi,samba,happy,0.68,130.0,0.78,0.70,0.55,Caymmi celebrating Bahian samba culture — warm acoustic guitar and an affectionate lyric about regional musical identity.
+731,Sincopado Trepa,Clara Nunes,samba,energetic,0.82,148.0,0.72,0.80,0.35,Clara Nunes' Afro-Brazilian samba — powerful voice and driving percussion celebrate religious themes from candomblé with joy.
+732,A Voz do Morro,Zé Keti,samba,happy,0.70,130.0,0.72,0.72,0.50,The favela's voice — Zé Keti's declaration of samba's origins in the morro (hillside) creates a joyful statement of cultural pride.
+733,Querida,João Gilberto,samba,romantic,0.42,115.0,0.65,0.58,0.72,Gilberto's intimate samba-canção — his distinctive guitar touch and understated vocal create a quietly beautiful romantic miniature.
+734,Palco,Gilberto Gil,samba,energetic,0.80,140.0,0.68,0.78,0.30,Gilberto Gil's tropicália-samba hybrid — celebrating the performance space and music's power with his warm voice and rich production.
+735,Terra,Caetano Veloso,samba,peaceful,0.42,85.0,0.55,0.50,0.65,Caetano's meditation on homeland — bossa-samba with the tropicália innovator's poetic sensibility and acoustic warmth.
+736,Pela Internet,Gilberto Gil,samba,happy,0.74,130.0,0.72,0.72,0.30,Gilberto Gil's 1997 internet song — playful samba about the new digital world from a legendary musician embracing technology.
+737,São João Xangô Menino,Caetano Veloso,samba,happy,0.72,135.0,0.74,0.74,0.38,Caetano's festive Bahian samba — celebrating the June Festival traditions with bright rhythm guitar and joyful vocal exuberance.
+738,Brasil,Sérgio Mendes & Brasil 66,samba,happy,0.78,140.0,0.80,0.78,0.38,Sérgio Mendes' definitive samba-pop fusion — female vocals and swinging percussion capture Brazil's musical personality for the world.
+739,Canto de Ossanha,Baden Powell & Vinícius de Moraes,samba,moody,0.65,125.0,0.42,0.65,0.55,Afro-samba with Candomblé references — Powell's driving guitar and Vinícius's text create a dark spiritual Bahian atmosphere.
+740,Deixa a Vida Me Levar,Zeca Pagodinho,samba,peaceful,0.58,112.0,0.72,0.68,0.48,Zeca Pagodinho's pagode philosophy — let life carry you; gentle samba with a laid-back wisdom and warm Brazilian happiness.
+741,Aleatoric Study No. 1,John Cage,experimental,moody,0.28,60.0,0.30,0.25,0.45,Cage's chance operations applied to musical materials — the results are unexpected and challenge every assumption about what music is.
+742,Revolution 9,The Beatles,experimental,moody,0.22,60.0,0.18,0.20,0.35,The Beatles' most radical statement — tape loops crowd noise and backwards recordings create a genuinely disorienting soundscape.
+743,Interstellar Overdrive,Pink Floyd,experimental,moody,0.72,106.0,0.32,0.50,0.20,Syd Barrett's extended psychedelic freakout — improvised noise and liquid guitar evoking a genuine lysergic consciousness expansion.
+744,Donna Lee,Charlie Parker,experimental,intense,0.82,240.0,0.60,0.62,0.30,Parker's impossibly fast bebop — the melody and improvisation at this speed represents experimental virtuosity disguised as jazz.
+745,Trout Mask Replica,Captain Beefheart,experimental,moody,0.65,90.0,0.28,0.38,0.45,Beefheart's most extreme statement — polyrhythmic chaos and surreal lyrics create something genuinely unlike anything before or since.
+746,Sister Ray,Velvet Underground,experimental,intense,0.85,100.0,0.38,0.55,0.18,Lou Reed's 17-minute squall of feedback and transgression — relentless and confrontational; noise rock's founding document.
+747,Metal Machine Music,Lou Reed,experimental,intense,0.95,60.0,0.10,0.20,0.08,Lou Reed's hour-long feedback drone — confrontational and deliberately unlistenable; a challenge to the music industry and fans alike.
+748,Frippertronics,Robert Fripp,experimental,peaceful,0.30,60.0,0.40,0.25,0.42,Fripp's tape loop guitar — sustained tones cycling through the loop system create a meditative drone of unexpected beauty.
+749,Spem in Alium,Thomas Tallis,experimental,peaceful,0.35,72.0,0.52,0.35,0.55,Tallis's 40-voice motet — the spatial sound of choirs surrounding listeners creates an overwhelming spiritual immersion.
+750,Threnody for the Victims of Hiroshima,Krzysztof Penderecki,experimental,intense,0.65,55.0,0.08,0.18,0.35,Penderecki's string cluster notation — graphic score techniques create the sound of catastrophe and nuclear grief in raw form.
+751,Poème électronique,Edgard Varèse,experimental,moody,0.45,70.0,0.28,0.22,0.20,Varèse's architectural sound installation — early electronic music designed for Le Corbusier's pavilion; genuinely visionary.
+752,Gesang der Jünglinge,Karlheinz Stockhausen,experimental,moody,0.42,65.0,0.32,0.25,0.25,Stockhausen's tape masterpiece mixing boy's voice with electronic sounds — a moving fusion of human and machine early on.
+753,Come Out,Steve Reich,experimental,focused,0.55,120.0,0.35,0.30,0.25,Reich's phase piece — a recorded voice of police brutality victim gradually drifting out of sync to create dense hypnotic waves.
+754,Music for 18 Musicians,Steve Reich,experimental,peaceful,0.50,240.0,0.58,0.42,0.30,Reich's minimalist tapestry — interlocking vibraphones xylophones clarinets and voices creating a shimmering breathing texture.
+755,In C,Terry Riley,experimental,peaceful,0.48,80.0,0.58,0.38,0.30,Riley's foundational minimalist piece — 53 modules played at any speed by any number of players create an ever-evolving living organism.
+756,Autobahn,Kraftwerk,experimental,focused,0.68,100.0,0.55,0.60,0.15,Kraftwerk's highway journey in sound — repetitive synth modulations and road sound effects invent electronic music's great highway trip.
+757,I Am Sitting in a Room,Alvin Lucier,experimental,peaceful,0.22,60.0,0.45,0.20,0.45,Lucier's room acoustics piece — recording and re-recording until the speech becomes the room's resonant frequencies made audible.
+758,Imaginary Landscape No. 4,John Cage,experimental,moody,0.25,72.0,0.25,0.20,0.30,Cage's piece for 12 radios — chance determines what's heard; every performance unique and fundamentally about uncontrolled sound.
+759,Black Angels,George Crumb,experimental,intense,0.68,75.0,0.15,0.25,0.25,Crumb's string quartet for amplified instruments — haunting and graphic; Vietnam-era horror expressed through extended techniques.
+760,Fly,Yoko Ono,experimental,moody,0.32,58.0,0.25,0.22,0.40,Yoko Ono's vocal experiment — extended vocal techniques over a simple drone; challenging but revealing the human voice's full range.
+761,Last Train Home,Pat Metheny Group,soundtrack,peaceful,0.55,96.0,0.65,0.55,0.48,Metheny's gentle acoustic-electric piece — warm pedal steel and rolling rhythm create a heartfelt American journey sensation.
+762,Comptine d'un autre été,Yann Tiersen,soundtrack,peaceful,0.22,76.0,0.64,0.30,0.97,Amélie's most iconic piano theme — Tiersen's waltz creates a bittersweet Parisian nostalgia that defines the film's delicate mood.
+763,Time,Hans Zimmer,soundtrack,intense,0.72,56.0,0.40,0.38,0.28,Inception's emotional climax theme — simple four-note motif building through layers to an overwhelming sense of scale and loss.
+764,The Imperial March,John Williams,soundtrack,intense,0.85,104.0,0.22,0.42,0.12,John Williams' villain theme for Darth Vader — the minor-key march with its crushing rhythm is cinema's most menacing motif.
+765,Waltz No. 2,Dmitri Shostakovich,soundtrack,moody,0.65,88.0,0.45,0.62,0.38,Shostakovich's ironic waltz — dark comedy barely hiding anguish; used memorably in Eyes Wide Shut to suggest glamour's dark underside.
+766,In the Mood,Glenn Miller,soundtrack,happy,0.80,204.0,0.78,0.80,0.22,Glenn Miller's swing hit — immediately associated with WWII era optimism and dance halls; cinema's go-to period marker.
+767,Jurassic Park Theme,John Williams,soundtrack,peaceful,0.62,76.0,0.68,0.45,0.22,Williams' wonder theme for Spielberg's dinosaurs — soaring French horn and orchestral sweep perfectly capture childlike awe.
+768,Moon River,Henry Mancini,soundtrack,romantic,0.32,68.0,0.65,0.40,0.55,Breakfast at Tiffany's classic — Audrey Hepburn's window performance and Mancini's waltz create cinema's most wistful romantic moment.
+769,Also Sprach Zarathustra,Richard Strauss,soundtrack,intense,0.82,70.0,0.48,0.42,0.18,2001's dawn of humanity theme — Strauss' fanfare used by Kubrick gains an extra dimension of cosmic significance and grandeur.
+770,Ennio Morricone - The Good The Bad The Ugly,Ennio Morricone,soundtrack,moody,0.68,120.0,0.45,0.55,0.28,Morricone's Spaghetti Western masterpiece — whistles twangs and choral effects create cinema's most instantly recognizable sound.
+771,O Fortuna,Carl Orff,soundtrack,intense,0.90,88.0,0.30,0.50,0.10,Orff's dramatic choral explosion — used everywhere to signify epic scale and drama; overwhelming in its massive choral power.
+772,Gabriel's Oboe,Ennio Morricone,soundtrack,romantic,0.30,60.0,0.60,0.38,0.55,Morricone's most tender film theme — the oboe melody from The Mission creates a sacred beauty of extraordinary emotional resonance.
+773,Cinema Paradiso,Ennio Morricone,soundtrack,melancholic,0.35,62.0,0.45,0.35,0.48,Morricone's love letter to cinema — nostalgia and loss evoked through a simple but heartbreaking melody of universal appeal.
+774,Schindler's List,John Williams,soundtrack,sad,0.28,56.0,0.20,0.32,0.60,Itzhak Perlman's violin solo — Williams' most emotionally devastating work documenting the Holocaust with unbearable tenderness.
+775,Clair de Lune,Claude Debussy,soundtrack,peaceful,0.20,58.0,0.70,0.28,0.95,Debussy's moonlight piece used in countless film scenes — its floating impressionism perfectly evokes interior reflection and beauty.
+776,Hedwig's Theme,John Williams,soundtrack,happy,0.70,88.0,0.68,0.52,0.20,Harry Potter's celesta-led theme — a magical innocent sound world that captures childhood wonder and the promise of new adventures.
+777,Theme from Schindler's List,John Williams,soundtrack,melancholic,0.28,52.0,0.22,0.32,0.55,Williams' other Schindler's List theme — full orchestral sadness as a backdrop for the broader human story of survival.
+778,Concerning Hobbits,Howard Shore,soundtrack,peaceful,0.42,68.0,0.68,0.45,0.55,Shore's Shire theme from Lord of the Rings — tin whistle and gentle pastoral strings create a perfect vision of cozy rural contentment.
+779,Interstellar Main Theme,Hans Zimmer,soundtrack,intense,0.65,72.0,0.38,0.38,0.22,Zimmer's organ-driven score for Interstellar — massive pipe organ and cosmic scale create a genuinely overwhelming sense of infinity.
+780,Raiders March,John Williams,soundtrack,energetic,0.86,148.0,0.75,0.72,0.12,Indiana Jones' triumphant brass theme — instantly recognizable adventurous and joyfully heroic; pure cinematic exhilaration.
+781,Weightless,Marconi Union,new age,peaceful,0.18,60.0,0.50,0.25,0.55,Designed scientifically to reduce anxiety — slow tempo and drifting harmonics create the most effective relaxation recording ever made.
+782,Orinoco Flow,Enya,new age,peaceful,0.42,96.0,0.65,0.45,0.62,Enya's most famous recording — layered vocals and Celtic-electronic production create a floating oceanic meditation.
+783,Spiegel im Spiegel,Arvo Pärt,new age,peaceful,0.15,52.0,0.52,0.25,0.80,Pärt's tintinnabuli masterpiece — piano and violin in a spacious dialogue that creates profound stillness and spiritual presence.
+784,Music Box Dancer,Frank Mills,new age,peaceful,0.32,90.0,0.72,0.38,0.90,Frank Mills' delicate piano miniature — simple repeated figures create a gentle charming effect of childlike innocence.
+785,A Whiter Shade of Pale,Procol Harum,new age,melancholic,0.45,76.0,0.42,0.45,0.42,Bach-inspired organ arpeggios and surreal lyrics create a mysterious timeless meditation far beyond its pop origins.
+786,November Rain,Guns N' Roses,new age,melancholic,0.58,82.0,0.38,0.48,0.40,Axl Rose's piano ballad extended to near-classical proportions — emotionally raw and orchestral in a way rock rarely achieves.
+787,On the Nature of Daylight,Max Richter,new age,melancholic,0.28,55.0,0.38,0.30,0.50,Max Richter's string meditation — slow-moving harmonics and emotional restraint create one of contemporary classical's finest pieces.
+788,Pure Shores,All Saints,new age,peaceful,0.55,96.0,0.68,0.58,0.45,William Orbit's beach paradise production — shimmering textures and gentle rhythm create a dreamy Mediterranean new age pop escape.
+789,Experience,Ludovico Einaudi,new age,peaceful,0.30,62.0,0.55,0.32,0.62,Einaudi's slow string and piano piece — minimal melodic movement and sustained emotional resonance create a deeply meditative experience.
+790,Nuvole Bianche,Ludovico Einaudi,new age,peaceful,0.25,56.0,0.55,0.28,0.88,Einaudi's white clouds piano piece — simple lyrical melody and unhurried pacing make this his most loved contemplative work.
+791,Clare's Theme,John Barry,new age,romantic,0.28,58.0,0.60,0.32,0.60,John Barry's beautiful romantic theme — orchestral warmth and an achingly beautiful melody create a perfect cinematic new age moment.
+792,Tubular Bells,Mike Oldfield,new age,moody,0.45,90.0,0.42,0.38,0.45,Mike Oldfield's debut masterwork — the slowly accumulating instrumental layers create a fascinating hour-long new age tone poem.
+793,Piano Sonata No. 14 (Moonlight),Ludwig van Beethoven,new age,melancholic,0.28,54.0,0.30,0.30,0.85,Beethoven's moonlight sonata first movement — rolling arpeggios beneath a sustained melody create eternal nocturnal longing.
+794,An Ending (Ascent),Brian Eno,new age,peaceful,0.22,56.0,0.58,0.25,0.45,Brian Eno's ambient new age classic — slowly evolving synthesizer tones create a sense of ascending light and pure transcendence.
+795,Adagio in G Minor,Tomaso Albinoni,new age,melancholic,0.30,48.0,0.28,0.32,0.48,The most famous baroque adagio — sustained string lament creates a sense of eternal sadness that works in virtually any context.
+796,Gymnopédie No. 3,Erik Satie,new age,peaceful,0.18,54.0,0.60,0.28,0.92,Satie's third gymnopédie — unhurried and delicate with just enough harmonic ambiguity to keep the listener gently suspended.
+797,Deep Forest,Deep Forest,new age,peaceful,0.38,105.0,0.60,0.45,0.38,Sampled forest peoples' voices over ambient production — creates a genuinely immersive world music new age fusion.
+798,Seven Seas of Rhye,Queen,new age,moody,0.52,80.0,0.45,0.48,0.42,Queen's theatrical early sound — Freddie Mercury's dramatic delivery creates an unusual new age-adjacent fantasy world.
+799,Canon in D,Johann Pachelbel,new age,peaceful,0.30,68.0,0.65,0.38,0.58,The most used piece in history — Pachelbel's repeating bass and building violin variations have become a universal symbol of peace.
+800,Porcelain,Moby,new age,peaceful,0.32,80.0,0.55,0.38,0.48,Moby's most intimate and delicate work — simple piano and vocal create a quiet emotional stillness at odds with his electronic work.
+801,Bohemian Rhapsody (A Cappella),Pentatonix,a cappella,intense,0.80,144.0,0.45,0.45,0.98,Pentatonix's stunning vocal-only arrangement — bass tenor and soprano recreate Queen's full production using only voice.
+802,Little Drummer Boy,Pentatonix,a cappella,peaceful,0.55,78.0,0.58,0.45,0.98,Pentatonix's Christmas a cappella gem — vocal percussion and layered harmonics recreate a full orchestral arrangement with voices alone.
+803,Daft Punk,Pentatonix,a cappella,energetic,0.85,128.0,0.68,0.80,0.98,Pentatonix medley of Daft Punk hits — impressive vocal sampling imitations and human beatbox create an extraordinary a cappella remix.
+804,Evolution of Music,Pentatonix,a cappella,energetic,0.82,120.0,0.68,0.75,0.98,Six hundred years of music history sung a cappella — Pentatonix move through every era demonstrating vocal range and musicological wit.
+805,Sing,Pentatonix,a cappella,happy,0.82,120.0,0.78,0.78,0.98,Pentatonix's original — a celebration of music itself delivered with their characteristic warmth precision and five-part harmony.
+806,Lullaby of Birdland,New York Voices,a cappella,relaxed,0.48,184.0,0.68,0.55,0.98,Jazz vocal quartet's swinging interpretation — scat syllables and improvised harmony bring bebop a cappella sophistication.
+807,The Longest Time,Billy Joel,a cappella,happy,0.68,174.0,0.80,0.68,0.98,Billy Joel's doo-wop tribute — multi-tracked voices with no instrumental accompaniment create a charming retro romance.
+808,Loch Lomond,The Tallis Scholars,a cappella,melancholic,0.35,70.0,0.42,0.38,0.98,Renaissance polyphony applied to a Scottish folk song — the Tallis Scholars' vocal blend creates an achingly beautiful sound.
+809,Baba Yetu,Christopher Tin,a cappella,intense,0.78,148.0,0.65,0.62,0.90,Grammy-winning a cappella and choir — setting the Lord's Prayer in Swahili creates a genuinely moving cross-cultural sacred work.
+810,Cantus in Memoriam Benjamin Britten,Arvo Pärt,a cappella,sad,0.20,48.0,0.22,0.25,0.98,Pärt's tintinnabuli farewell to Britten — a tolling bell and descending strings create one of the most devastatingly quiet pieces.
+811,Wicked Game,Postmodern Jukebox,a cappella,moody,0.52,86.0,0.35,0.45,0.95,PMJ's acoustic a cappella reinvention — Chris Isaak's guitar song transformed into a close-harmony vocal meditation on obsession.
+812,Feel It Still,Peter Hollens,a cappella,energetic,0.80,120.0,0.70,0.75,0.98,Solo a cappella arrangement with multiple layered vocal parts — Portugal. The Man's retro pop given a warm human vocal treatment.
+813,Africa,Perpetuum Jazzile,a cappella,happy,0.75,92.0,0.70,0.68,0.98,Slovenian choir recreating Toto's Africa with vocal rainstorm intro — an extraordinary example of a cappella mimicking production.
+814,Adiemus,Karl Jenkins,a cappella,peaceful,0.42,88.0,0.60,0.45,0.88,Jenkins' pseudo-language choral work — wordless voices and minimal orchestra create an ambient meditative experience of great beauty.
+815,Circle of Life,Ladysmith Black Mambazo,a cappella,peaceful,0.58,96.0,0.65,0.55,0.98,South African isicathamiya a cappella — Ladysmith's gentle close-harmony style brings Lion King's theme to spiritual life.
+816,If I Ain't Got You,VoicePlay,a cappella,romantic,0.55,78.0,0.65,0.52,0.98,Alicia Keys' song reimagined for five voices — clean harmonics and emotional restraint highlight the melody's intrinsic beauty.
+817,Seven Nation Army,The Blanks,a cappella,energetic,0.78,124.0,0.52,0.68,0.98,The White Stripes' riff recreated entirely with mouth bass — humorous and impressive; vocal percussion proving the riff's inherent power.
+818,Shosholoza,Traditional,a cappella,energetic,0.70,108.0,0.70,0.68,0.98,Traditional South African work song — deep bass voices and overlapping parts create a rolling train-like rhythm of communal power.
+819,Sound of Silence,Disturbed / VocalEssence,a cappella,melancholic,0.45,68.0,0.30,0.40,0.98,A cappella arrangement of Simon & Garfunkel's classic — unaccompanied voices strip the song to its emotional bare essence.
+820,Total Praise,Richard Smallwood,a cappella,peaceful,0.52,80.0,0.68,0.50,0.98,Smallwood's gospel a cappella anthem — pure voices in a sacred declaration of unconditional praise creating deeply moving worship.
