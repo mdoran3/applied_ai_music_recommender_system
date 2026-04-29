@@ -1,9 +1,9 @@
 flowchart TD
     subgraph KB["📚 Knowledge Base Construction (one-time setup)"]
-        CSV["songs.csv\n(structured data)"]
-        DESC["Song Descriptions\n(text written per song)"]
-        EMB1["Embedding Model\ne.g. text-embedding-3-small"]
-        VS[("Vector Store\nFAISS / Chroma")]
+        CSV["songs.csv\n(820 songs with metadata)"]
+        DESC["Song Descriptions\n(natural language per song)"]
+        EMB1["Sentence Transformer\nall-MiniLM-L6-v2"]
+        VS[("Embedding Cache\nembeddings_cache.json\nnumpy float32 matrix")]
 
         CSV --> DESC
         DESC --> EMB1
@@ -13,33 +13,30 @@ flowchart TD
     end
 
     subgraph QUERY["🔍 Query & Retrieval (runtime)"]
-        UI["User Natural Language Query\ne.g. 'focus music for late-night coding'"]
-        EMB2["Embed Query"]
-        RET["Cosine Similarity Search"]
-        CANDS["Top-K Candidate Songs"]
+        UI["Streamlit UI\nText query + Genre filter dropdown"]
+        FILTER["Genre Filter\n(optional — narrows song pool)"]
+        EMB2["Embed Query\nall-MiniLM-L6-v2"]
+        RET["Cosine Similarity Search\n(numpy dot product on L2-normalised vectors)"]
+        CANDS["Top-5 Candidate Songs\n(song metadata + similarity score)"]
 
-        UI --> EMB2
+        UI --> FILTER
+        FILTER --> EMB2
         EMB2 --> RET
         VS --> RET
         RET --> CANDS
     end
 
-    subgraph GEN["🤖 Generation (runtime)"]
-        CTX["Context Assembly\n(query + candidates + song metadata)"]
-        LLM["LLM — Claude\nRank & Explain"]
-        OUT["Ranked Recommendations\nwith Natural Language Explanations"]
-
-        CANDS --> CTX
-        CTX --> LLM
-        LLM --> OUT
+    subgraph OUT["🎵 Results Display (runtime)"]
+        CARDS["Ranked Song Cards\nTitle · Artist · Mood · Genre · Energy · Match %"]
+        CANDS --> CARDS
     end
 
     subgraph EVAL["🧪 Human Testing & Evaluation"]
         H2["👤 Tester\nTry varied & edge-case queries"]
         H3["👤 Evaluator\nDo results feel right? Any bias?"]
-        H4["👤 Developer\nTune prompt, weights, or descriptions"]
+        H4["👤 Developer\nTune descriptions or add songs"]
 
         H2 -. "test inputs" .-> UI
-        H3 -. "evaluate output" .-> OUT
+        H3 -. "evaluate output" .-> CARDS
         H4 -. "iterate & improve" .-> KB
     end

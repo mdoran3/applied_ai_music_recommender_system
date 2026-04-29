@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG System Diagram — Music Recommender</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #0e1117;
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    p  { color: #aaa; font-size: 0.9rem; margin-bottom: 2rem; }
+    .mermaid {
+      background: #1a1d27;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 960px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎵 Music Recommender — RAG System Diagram</h1>
+  <p>Knowledge Base Construction · Query &amp; Retrieval · Results Display · Human Evaluation</p>
+
+  <div class="mermaid">
+flowchart TD
+    subgraph KB["📚 Knowledge Base Construction (one-time setup)"]
+        CSV["songs.csv\n(820 songs with metadata)"]
+        DESC["Song Descriptions\n(natural language per song)"]
+        EMB1["Sentence Transformer\nall-MiniLM-L6-v2"]
+        VS[("Embedding Cache\nembeddings_cache.json\nnumpy float32 matrix")]
+
+        CSV --> DESC
+        DESC --> EMB1
+        EMB1 --> VS
+        H1["👤 Human: Write & review\nsong descriptions"]
+        H1 -. "quality check" .-> DESC
+    end
+
+    subgraph QUERY["🔍 Query & Retrieval (runtime)"]
+        UI["Streamlit UI\nText query + Genre filter dropdown"]
+        FILTER["Genre Filter\n(optional — narrows song pool)"]
+        EMB2["Embed Query\nall-MiniLM-L6-v2"]
+        RET["Cosine Similarity Search\n(numpy dot product on L2-normalised vectors)"]
+        CANDS["Top-5 Candidate Songs\n(song metadata + similarity score)"]
+
+        UI --> FILTER
+        FILTER --> EMB2
+        EMB2 --> RET
+        VS --> RET
+        RET --> CANDS
+    end
+
+    subgraph OUT["🎵 Results Display (runtime)"]
+        CARDS["Ranked Song Cards\nTitle · Artist · Mood · Genre · Energy · Match %"]
+        CANDS --> CARDS
+    end
+
+    subgraph EVAL["🧪 Human Testing & Evaluation"]
+        H2["👤 Tester\nTry varied & edge-case queries"]
+        H3["👤 Evaluator\nDo results feel right? Any bias?"]
+        H4["👤 Developer\nTune descriptions or add songs"]
+
+        H2 -. "test inputs" .-> UI
+        H3 -. "evaluate output" .-> CARDS
+        H4 -. "iterate & improve" .-> KB
+    end
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+</body>
+</html>

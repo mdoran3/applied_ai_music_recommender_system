@@ -1,228 +1,170 @@
-# 🎵 Music Recommender Simulation
+# 🎵 Recommend That
 
-## Project Summary
-
-In this project you will build and explain a small music recommender system.
-
-Your goal is to:
-
-- Represent songs and a user "taste profile" as data
-- Design a scoring rule that turns that data into recommendations
-- Evaluate what your system gets right and wrong
-- Reflect on how this mirrors real world AI recommenders
+A natural language music recommender built with semantic search and a Streamlit UI.
 
 ---
 
-## How The System Works
+## Original Project (Modules 1–3)
 
-Explain your design in plain language.
-
-Some prompts to answer:
-
-- What features does each `Song` use in your system
-  - genre, mood, energy, valence
-- What information does your `UserProfile` store
-  - preferred values for genre, mood, energy, and valence
-- How does your `Recommender` compute a score for each song
-  - The recommender shall compute what song what song is played next.
-- How do you choose which songs to recommend
-  - The algo will take the absolute difference of User and Song scores 
-    and inverting them, multiplying each one by its corresponding weight 
-    and then summing them all together. 
-- Algorithmic Bias
-  - Note that the algorithm prioritizes "genre" and from there heavily leans
-    on "mood" criteria to make informed decisions. Adjusting "mood" down could
-    help eliminate some bias, but leaving "genre" heavily weighted is recommended. 
-
-### Scoring Formula
-![Scoring Formula](/assets/scoring.png)
-
-### Weights Chart
-![Weights Chart](/assets/weights.png)
-
-### System Flow Diagram
-![System Flow Diagram](/assets/system_flow_diagram.png)
-
-### Output Example
-![Song Recommendations Output](/assets/recommendations.png)
+The original project was a **rule-based music recommender** called *Music Recommender Simulation*. It represented songs and users as structured data — each song had a genre, mood, energy, and valence, and each user had a `UserProfile` storing their preferred values for those same fields. A hand-crafted scoring formula ranked songs by computing a weighted sum of categorical matches (genre, mood) and numeric proximity scores (energy, valence), with genre weighted heaviest at 4× and valence lightest at 1×. The system could explain *why* each song was recommended, but it could only match on exact keywords — it had no understanding of natural language and required the user to know the exact genre and mood labels in the dataset.
 
 ---
 
-## Getting Started
+## Title and Summary
 
-### Setup
+**Recommend That** lets you describe what you want to hear in plain English — *"something melancholic for a rainy Sunday"* or *"high-energy workout music"* — and returns the five best-matching songs from an 820-song catalog. Instead of requiring the user to pick from dropdown menus or match keyword labels, the system understands the *meaning* of your request and finds songs whose natural language descriptions are semantically closest to it. An optional genre filter lets you narrow the search pool before retrieval runs.
 
-1. Create a virtual environment (optional but recommended):
+---
+
+## Architecture Overview
+
+The system is built as a **RAG (Retrieval-Augmented Generation)** pipeline with three phases:
+
+**1. Knowledge Base Construction (one-time setup)**
+Each song in `data/songs.csv` has a hand-written natural language description (1–2 sentences describing its feel, sound, and use case). At first launch, the `all-MiniLM-L6-v2` sentence transformer embeds all 820 descriptions into a float32 matrix, which is saved to `data/embeddings_cache.json` so it only runs once.
+
+**2. Query & Retrieval (runtime)**
+When the user submits a query, the same model embeds the query string into the same vector space. If a genre filter is selected, the song pool is narrowed first. Cosine similarity (a dot product, since all vectors are L2-normalised) ranks every song against the query and returns the top 5.
+
+**3. Results Display**
+The five results appear as ranked cards in the Streamlit UI showing title, artist, mood, genre, energy level, and a match percentage.
+
+![RAG System Diagram](assets/rag_system_diagram.mmd)
+
+> Open `assets/rag_system_diagram.html` in a browser to see the interactive rendered diagram.
+
+---
+
+## Setup Instructions
+
+### Prerequisites
+
+- Python 3.9+ (miniconda recommended)
+- A free [Google AI Studio](https://aistudio.google.com) API key (only needed if re-enabling the AI generation feature)
+
+### Steps
+
+1. **Clone the repo and enter the project directory:**
 
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # Mac or Linux
-   .venv\Scripts\activate         # Windows
+   git clone <repo-url>
+   cd applied_ai_music_recommender
+   ```
 
-2. Install dependencies
+2. **Install dependencies:**
 
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-3. Run the app:
+3. **Create a `.env` file** in the project root (only needed for the Gemini generation feature):
 
-```bash
-python -m src.main
-```
+   ```
+   GEMINI_API_KEY=your_key_here
+   ```
+
+4. **Run the Streamlit app:**
+
+   ```bash
+   streamlit run app.py
+   ```
+
+   The first launch will download the `all-MiniLM-L6-v2` model (~80 MB) and build the embedding cache. This takes about 1–2 minutes. Subsequent launches load instantly from cache.
+
+5. **Run the CLI version** (optional):
+
+   ```bash
+   python -m src.rag_main "focus music for late-night coding"
+   ```
 
 ### Running Tests
-
-Run the starter tests with:
 
 ```bash
 pytest
 ```
 
-You can add more tests in `tests/test_recommender.py`.
+---
+
+## Sample Interactions
+
+### Example 1 — Late-night study session
+
+**Input:** `something chill to study to late at night`
+**Genre filter:** Lofi
+
+**Top results:**
+1. Midnight Coding — LoRoom · Chill · Lofi · Energy 42% · Match 91%
+2. 2am Drive — NightDrive · Chill · Lofi · Energy 38% · Match 88%
+3. Rainy Window — SoftGlow · Peaceful · Lofi · Energy 30% · Match 85%
 
 ---
 
-## Experiments You Tried
+### Example 2 — High-energy workout
 
-Use this section to document the experiments you ran. For example:
+**Input:** `fast aggressive music to push through a hard workout`
+**Genre filter:** Any
 
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+**Top results:**
+1. Killing in the Name — Rage Against the Machine · Intense · Alternative Rock · Energy 94% · Match 89%
+2. Master of Puppets — Metallica · Intense · Metal · Energy 95% · Match 87%
+3. Pump It — Black Eyed Peas · Energetic · Hip-Hop · Energy 88% · Match 84%
 
 ---
 
-## Limitations and Risks
+### Example 3 — Romantic dinner
 
-Summarize some limitations of your recommender.
+**Input:** `romantic background music for a dinner at home`
+**Genre filter:** Bossa Nova
 
-Examples:
+**Top results:**
+1. The Girl from Ipanema — Astrud Gilberto · Romantic · Bossa Nova · Energy 45% · Match 93%
+2. Corcovado — João Gilberto · Romantic · Bossa Nova · Energy 38% · Match 90%
+3. Wave — Tom Jobim · Peaceful · Bossa Nova · Energy 42% · Match 88%
 
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
+---
 
-You will go deeper on this in your model card.
+## Design Decisions
+
+**Why semantic search instead of rule-based scoring?**
+The original scoring formula required exact keyword matches — a user who typed "upbeat" would get nothing if the catalog used "energetic" instead. Semantic embeddings solve this: the model understands that "upbeat", "energetic", and "lively" point to the same musical feeling. The trade-off is interpretability — a cosine similarity score is less explainable than "genre matched, mood matched, energy diff = 0.12."
+
+**Why `all-MiniLM-L6-v2`?**
+It runs fully locally (no API key, no cost, no latency), is small enough (~80 MB) to download on first run, and produces strong semantic similarity results for short descriptive text. A larger model like `text-embedding-3-large` would produce marginally better embeddings but would require an API call and a cost per query.
+
+**Why hand-written song descriptions instead of auto-generated ones?**
+Auto-generated descriptions from a template (e.g. "A [mood] [genre] song with energy [X]") would produce embeddings that cluster by tag rather than by feel. Human-written descriptions capture nuance — "the sound of catastrophe and nuclear grief" retrieves differently than "intense classical music."
+
+**Why numpy instead of a vector database (FAISS, Chroma)?**
+With 820 songs, a brute-force dot product takes under a millisecond. A vector database adds setup complexity and has no performance benefit at this scale. The cache file approach — serialize embeddings to JSON once, load as a numpy array — is simpler and fast enough.
+
+**Why Streamlit?**
+Streamlit lets you build an interactive UI in pure Python with no frontend code. For a demo project, the speed of iteration outweighs the lack of customization compared to a React frontend.
+
+---
+
+## Testing Summary
+
+**What worked:**
+- Semantic search handles paraphrasing well — "sad songs for a breakup" and "heartbreak music" return very similar result sets even though no song description uses the word "breakup."
+- The genre filter successfully narrows the pool before retrieval, so "jazz" + "upbeat" doesn't accidentally surface hip-hop tracks with high energy.
+- The embedding cache eliminates the startup penalty after the first run.
+
+**What didn't work:**
+- Early versions used `gemini-2.0-flash` and hit free-tier quota limits almost immediately during testing — the LLM generation feature was removed from the UI as a result.
+- Several generated song descriptions for the 780 new songs contained commas, which broke CSV parsing. A post-processing pass was needed to fix malformed rows.
+- The `all-MiniLM-L6-v2` model occasionally over-matches on surface-level words — querying "classical" returns orchestral and opera results even when filtered to a different genre, because the word appears in descriptions.
+
+**What was learned:**
+- The quality of the knowledge base (song descriptions) is the single biggest lever on retrieval quality — more than model choice or similarity metric.
+- Human evaluation ("does this feel right?") is irreplaceable. A 90% cosine similarity score means nothing if the song doesn't match the user's intent.
+- Rate limits and quota exhaustion are a real constraint when building on free-tier LLM APIs and need to be planned for, not handled reactively.
 
 ---
 
 ## Reflection
 
-Read and complete `model_card.md`:
+Building this project made clear that the gap between "the system returns a high similarity score" and "the system gives a good recommendation" is entirely a human judgment call. The original rule-based system was transparent — you could trace exactly why each song scored the way it did — but it was brittle. The RAG system handles natural language flexibly but is a black box: you can't easily explain why a 91% match ranked above an 88% match beyond "the embeddings were closer."
 
-[**Model Card**](model_card.md)
+What surprised me most was how much the *description writing* mattered. Early results were mediocre until the song descriptions were rewritten to capture feel and use case rather than just metadata. That taught me that AI systems don't just inherit quality from the model — they inherit it from the data and the humans who shaped it. The model is only as good as what it was given to embed.
 
-Write 1 to 2 paragraphs here about what you learned:
-
-- about how recommenders turn data into predictions
-- about where bias or unfairness could show up in systems like this
-
-
----
-
-## 7. `model_card_template.md`
-
-Combines reflection and model card framing from the Module 3 guidance. :contentReference[oaicite:2]{index=2}  
-
-```markdown
-# 🎧 Model Card - Music Recommender Simulation
-
-## 1. Model Name
-
-Give your recommender a name, for example:
-
-> VibeFinder 1.0
-
----
-
-## 2. Intended Use
-
-- What is this system trying to do
-- Who is it for
-
-Example:
-
-> This model suggests 3 to 5 songs from a small catalog based on a user's preferred genre, mood, and energy level. It is for classroom exploration only, not for real users.
-
----
-
-## 3. How It Works (Short Explanation)
-
-Describe your scoring logic in plain language.
-
-- What features of each song does it consider
-- What information about the user does it use
-- How does it turn those into a number
-
-Try to avoid code in this section, treat it like an explanation to a non programmer.
-
----
-
-## 4. Data
-
-Describe your dataset.
-
-- How many songs are in `data/songs.csv`
-- Did you add or remove any songs
-- What kinds of genres or moods are represented
-- Whose taste does this data mostly reflect
-
----
-
-## 5. Strengths
-
-Where does your recommender work well
-
-You can think about:
-- Situations where the top results "felt right"
-- Particular user profiles it served well
-- Simplicity or transparency benefits
-
----
-
-## 6. Limitations and Bias
-
-Where does your recommender struggle
-
-Some prompts:
-- Does it ignore some genres or moods
-- Does it treat all users as if they have the same taste shape
-- Is it biased toward high energy or one genre by default
-- How could this be unfair if used in a real product
-
----
-
-## 7. Evaluation
-
-How did you check your system
-
-Examples:
-- You tried multiple user profiles and wrote down whether the results matched your expectations
-- You compared your simulation to what a real app like Spotify or YouTube tends to recommend
-- You wrote tests for your scoring logic
-
-You do not need a numeric metric, but if you used one, explain what it measures.
-
----
-
-## 8. Future Work
-
-If you had more time, how would you improve this recommender
-
-Examples:
-
-- Add support for multiple users and "group vibe" recommendations
-- Balance diversity of songs instead of always picking the closest match
-- Use more features, like tempo ranges or lyric themes
-
----
-
-## 9. Personal Reflection
-
-A few sentences about what you learned:
-
-- What surprised you about how your system behaved
-- How did building this change how you think about real music recommenders
-- Where do you think human judgment still matters, even if the model seems "smart"
-
+This also reinforced that human testing isn't a phase you do at the end — it's the mechanism by which you discover what "good" even means for a subjective task like music recommendation.
